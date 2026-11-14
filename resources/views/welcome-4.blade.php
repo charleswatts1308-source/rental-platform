@@ -53,7 +53,7 @@
              go and be convinced BEFORE being asked to register, rather than
              bouncing off a sign-up button. --}}
         <p class="mt-3 mb-0">
-            <a href="{{ route('members.how-it-works') }}">Read how it works</a>
+            <a href="{{ route('how-it-works') }}">Read how it works</a>
         </p>
 
         <p class="text-muted small mt-3 mb-0">
