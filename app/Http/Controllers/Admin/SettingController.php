@@ -32,7 +32,7 @@ class SettingController extends Controller
     private function editableSettings(): array
     {
         return [
-            ['key' => 'escalation.interval_days', 'label' => 'Days of landlord silence before each escalation', 'type' => 'int'],
+            ['key' => 'escalation.interval_days', 'section' => 'Landlord silence', 'label' => 'Days of landlord silence before each escalation', 'type' => 'int'],
             ['key' => 'escalation.max_notices', 'label' => 'Maximum number of escalation notices', 'type' => 'int'],
             ['key' => 'nudge.first_days', 'label' => 'Days before the first tenant nudge', 'type' => 'int'],
             ['key' => 'nudge.second_days', 'label' => 'Days before the second tenant nudge', 'type' => 'int'],
