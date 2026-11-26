@@ -16,7 +16,7 @@
 
     <p class="mb-4">You are one of 4 million renters</p>
 
-    <p class="mb-4">Your combined rents are £6 billion per month</p>
+    <p class="mb-4">Your combined rents are £4 billion per month</p>
 
     <p class="mb-4">Connected you’d be impressive</p>
 
