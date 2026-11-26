@@ -6,7 +6,7 @@
 <div class="row justify-content-center">
     <div class="col-md-6 col-lg-5">
         <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
+            <div class="card-header text-white" style="background-color: #047857;">
                 <h4 class="mb-0">Confirm Password</h4>
             </div>
             <div class="card-body p-4">
