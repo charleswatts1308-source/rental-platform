@@ -11,7 +11,7 @@
 
 <hr class="my-4">
 
-<p><a href="{{ route('members.how-it-works') }}">How It Works</a> sets out the process step
+<p><a href="{{ route('how-it-works') }}">How It Works</a> sets out the process step
 by step.</p>
 
 @guest

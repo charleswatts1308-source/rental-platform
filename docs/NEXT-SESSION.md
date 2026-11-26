@@ -25,12 +25,13 @@ Charlie away for a few days).
   allowlist in place; `config:cache`; check `config:show
   app.registration_open_to_all`; test from a private window). NOT before
   these. MUST: (1) #42 controller name + contact address on Privacy and
-  /landlords — Charlie decides whose name / which address (PO box?);
-  (2) #87 + #88 Contact Us replies from personal Gmail + internal note
-  quoted; (3) #91 /members/how-it-works → /how-it-works + redirect;
-  (4) Background £6.6bn row credited to ONS but our sum, "defence and
-  tourism" unsourced; (5) test data on prod — decide (never delete prod
-  users). STRONGLY RECOMMENDED: Charlie's content calls (/about,
+  /landlords — 14 Nov: Charlie WILL GET A REGISTERED ADDRESS; waiting on
+  it; (2) #87 + #88 Contact Us replies from personal Outlook + internal
+  note quoted — reminded 14 Nov, decision pending; (3) #91 DONE on branch
+  go-live-prep (8209578), not merged; (4) Background: per-figure sources
+  DONE same commit; "defence and tourism" sentence — asked Charlie,
+  recommended delete; (5) test data on prod — 14 Nov: LEAVE IT, reference
+  material, no harm. STRONGLY RECOMMENDED: Charlie's content calls (/about,
   /landlords never reviewed; homepage retaliation line; jurisdiction
   sentence); #63 tenant name as typed on letters; #25 release 2 (tenant's
   way forward after a bounce); run test-plan-2026-10-18.txt on prod; #77

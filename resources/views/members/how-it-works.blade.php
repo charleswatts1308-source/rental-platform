@@ -20,7 +20,11 @@
 <br>
 
 <br>
-<a href="{{ route('cases.create') }}" class="btn btn-primary btn-lg mb-4">Start a Repair Case</a>
+@auth
+    <a href="{{ route('cases.create') }}" class="btn btn-primary btn-lg mb-4">Start a Repair Case</a>
+@else
+    <a href="{{ route('register') }}" class="btn btn-primary btn-lg mb-4">Sign Up</a>
+@endauth
 
 <hr class="my-4">
 
@@ -46,6 +50,10 @@
 <p>As these come into operation, a documented correspondence trail is exactly the evidence they will look for.</p>
 
 <br>
-<a href="{{ route('cases.create') }}" class="btn btn-primary btn-lg mb-4">Start a Repair Case</a>
+@auth
+    <a href="{{ route('cases.create') }}" class="btn btn-primary btn-lg mb-4">Start a Repair Case</a>
+@else
+    <a href="{{ route('register') }}" class="btn btn-primary btn-lg mb-4">Sign Up</a>
+@endauth
 
 @endsection

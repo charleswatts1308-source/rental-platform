@@ -50,8 +50,9 @@ arithmetic in round numbers:</p>
 <table class="table">
     <tbody>
         <tr><td>4.7 million households</td><td class="text-end">English Housing Survey 2024-25</td></tr>
-        <tr><td>&times; £1,416 a month = £6.6 billion per month (approximate)</td><td class="text-end">ONS, October 2025</td></tr>
-        <tr><td>&times; 12 months = £80 billion a year (approximate)</td><td class="text-end">our calculation</td></tr>
+        <tr><td>£1,416 average monthly rent, England</td><td class="text-end">ONS, October 2025</td></tr>
+        <tr><td>4.7 million &times; £1,416 &asymp; £6.6 billion a month</td><td class="text-end">our calculation</td></tr>
+        <tr><td>&times; 12 &asymp; £80 billion a year</td><td class="text-end">our calculation</td></tr>
     </tbody>
 </table>
 

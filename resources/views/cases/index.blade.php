@@ -151,7 +151,7 @@
     @endforeach
 
     <p class="text-muted small mb-0">
-        New here? <a href="{{ route('members.how-it-works') }}">How It Works</a> explains what happens
+        New here? <a href="{{ route('how-it-works') }}">How It Works</a> explains what happens
         after you send a notice, and when we chase your landlord for you.
     </p>
 

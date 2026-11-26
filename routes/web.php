@@ -137,11 +137,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 });
 
-// Public member pages
-Route::prefix('members')->name('members.')->group(function () {
-    // How It Works — single public page (The Process + Whoever You Are +
-    // Whatever Property + Where This Can Lead as stacked sections).
-    Route::get('/how-it-works', fn () => view('members.how-it-works'))->name('how-it-works');
+// How It Works — single public page (The Process + Whoever You Are +
+// Whatever Property + Where This Can Lead as stacked sections). Public, so
+// it lives at the top level (#91). The view file stays under members/.
+Route::get('/how-it-works', fn () => view('members.how-it-works'))->name('how-it-works');
+
+// #91 — the old address may be in sent emails and bookmarks; keep it
+// working with a permanent redirect.
+Route::permanentRedirect('/members/how-it-works', '/how-it-works');
+
+// Members pages — LOGIN REQUIRED (Charlie, 26 Nov 2026). auth only, not
+// verified: a just-registered user who has not clicked the verify link can
+// still read them, so the nav tab (shown @auth) never leads to a bounce.
+Route::middleware('auth')->prefix('members')->name('members.')->group(function () {
+    Route::get('/the-long-game', fn () => view('members.the-long-game'))->name('long-game');
 });
 
 // Error pages, on demand — #57. Three of the four could not be walked:
