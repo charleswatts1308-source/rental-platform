@@ -20,6 +20,20 @@ Charlie away for a few days).
 
 ## Where everything is, right now
 
+- **26 Nov (end of day): FOLLOW-UP EMAILS built on branch
+  `feature/engagement-followups`, NOT merged.** Suite 964 green; MariaDB
+  check done on dev (2 migrations: engagement_messages table +
+  users.engagement_opt_out_at; seed of 3 followup_* templates). Dev has
+  both migrations APPLIED (for review). Settings page tidied (wider value
+  column, green-divider group headings "Landlord silence" / "Follow-up
+  emails to members"). NEXT: Charlie switches engagement.enabled = Yes on
+  dev Settings; I run `php artisan engagement:sweep`; he reads the mails
+  in Mailpit (start `C:\mailpit\mailpit.exe`, UI :8025) and tries the stop
+  link. Then merge (--no-ff), push, deploy BOTH boxes WITH
+  `migrate --force` (2 new migrations) + information_schema column check
+  on each, ledger. Switch stays OFF on live boxes until Charlie decides.
+- **26 Nov: both boxes at `3e8bbd3`** (homepage, The Long Game + login-only
+  Members tab, #91, Background sources, green auth headers). Ledger done.
 - **NEXT SESSION = GO-LIVE PREP (agreed 13 Nov).** Charlie wants to set
   `REGISTRATION_OPEN_TO_ALL=true` on prod (the ONLY gate; leave the
   allowlist in place; `config:cache`; check `config:show
