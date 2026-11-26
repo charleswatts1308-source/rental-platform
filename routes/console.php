@@ -18,3 +18,8 @@ Artisan::command('inspire', function () {
 // runs long. Combined with the per-case lockForUpdate guard inside
 // the command, this gives defence-in-depth against double-fire.
 Schedule::command('silence:sweep')->dailyAt('06:15')->withoutOverlapping();
+
+// Follow-up journey emails to members (26 Nov 2026). Mid-morning so mail
+// lands at a civil hour, after the 06:15 sweep has moved cases on. Sends
+// nothing unless the engagement.enabled setting is Yes.
+Schedule::command('engagement:sweep')->dailyAt('09:00')->withoutOverlapping();

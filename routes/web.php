@@ -146,6 +146,13 @@ Route::get('/how-it-works', fn () => view('members.how-it-works'))->name('how-it
 // working with a permanent redirect.
 Route::permanentRedirect('/members/how-it-works', '/how-it-works');
 
+// Follow-up emails: "Stop these follow-up emails" link (signed, no login).
+// GET shows a confirm button; POST opts out — scanners fetch GET links.
+Route::middleware('signed')->group(function () {
+    Route::get('/followups/stop/{user}', [\App\Http\Controllers\StopFollowUpsController::class, 'show'])->name('followups.stop');
+    Route::post('/followups/stop/{user}', [\App\Http\Controllers\StopFollowUpsController::class, 'store'])->name('followups.stop.store');
+});
+
 // Members pages — LOGIN REQUIRED (Charlie, 26 Nov 2026). auth only, not
 // verified: a just-registered user who has not clicked the verify link can
 // still read them, so the nav tab (shown @auth) never leads to a bounce.

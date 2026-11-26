@@ -41,6 +41,12 @@ class DashboardController extends Controller
             'sweeps' => $this->sweeps($now),
             'attention' => $this->attention(),
             'visitors' => $this->visitors($now),
+            'followups' => [
+                'enabled' => (bool) (int) \App\Models\Setting::get('engagement.enabled', 0),
+                'this_week' => \App\Models\EngagementMessage::where('sent_at', '>=', $weekAgo)->count(),
+                'total' => \App\Models\EngagementMessage::count(),
+                'opted_out' => User::whereNotNull('engagement_opt_out_at')->count(),
+            ],
         ]);
     }
 

@@ -180,6 +180,9 @@ class LetterTemplateSeeder extends Seeder
                 'subject' => 'Thanks for registering with renters.rent',
                 'body' => $this->welcomeRegisteredBody(),
             ],
+            // Follow-up journey (26 Nov 2026) — account mail, no case header.
+            ...array_map(fn (array $t) => $t + ['type' => 'account', 'stage' => null],
+                \App\Support\FollowUpTemplates::definitions()),
         ];
     }
 

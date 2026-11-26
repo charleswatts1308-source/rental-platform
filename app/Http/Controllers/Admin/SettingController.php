@@ -72,6 +72,47 @@ class SettingController extends Controller
                     .'the landlord has written back, that risk has largely gone. So letter 1 can refuse '
                     .'photos while replies allow them. Left unset, this follows the letter-1 ceiling.',
             ],
+
+            // ---- Follow-up emails to members (26 Nov 2026) ----------------
+            // Read by FollowUpSweep, not the silence sweep, so zero is a
+            // legitimate value where it means "off" — hence `range`.
+            [
+                'key' => 'engagement.enabled',
+                'label' => 'Follow-up emails: switched on',
+                'type' => 'flag',
+                'default' => '0',
+                'help' => 'Master switch for the follow-up emails (first-case reminders, progress updates, '
+                    .'case-resolved). Off by default, so nothing is sent until you turn it on. Runs daily at 09:00. '
+                    .'The welcome email and the case reminders are not affected by this switch.',
+            ],
+            [
+                'key' => 'engagement.not_started_first_days',
+                'label' => 'Follow-ups: days after joining for the first "raise your first repair" reminder',
+                'type' => 'range', 'min' => 1, 'max' => 60, 'default' => '3',
+            ],
+            [
+                'key' => 'engagement.not_started_second_days',
+                'label' => 'Follow-ups: days after joining for the second reminder',
+                'type' => 'range', 'min' => 1, 'max' => 90, 'default' => '10',
+                'help' => 'Never sent on the day after the first reminder, even for someone who joined long ago.',
+            ],
+            [
+                'key' => 'engagement.not_started_max',
+                'label' => 'Follow-ups: how many "raise your first repair" reminders (0 = none)',
+                'type' => 'range', 'min' => 0, 'max' => 2, 'default' => '2',
+            ],
+            [
+                'key' => 'engagement.progress_interval_days',
+                'label' => 'Follow-ups: days between progress updates on a case waiting for the landlord (0 = off)',
+                'type' => 'range', 'min' => 0, 'max' => 90, 'default' => '14',
+            ],
+            [
+                'key' => 'engagement.daily_cap',
+                'label' => 'Follow-ups: most emails sent in one day, across all members',
+                'type' => 'range', 'min' => 0, 'max' => 1000, 'default' => '50',
+                'help' => 'Stops a backlog flooding out on the day the switch is turned on. Anyone not reached '
+                    .'today is picked up on a later day. Each member gets at most one follow-up a day regardless.',
+            ],
         ];
     }
 
@@ -134,7 +175,11 @@ class SettingController extends Controller
         foreach ($specs as $spec) {
             $field = $this->fieldName($spec['key']);
             $new = (string) $data[$field];
-            $old = (string) (Setting::get($spec['key']) ?? '');
+            // An unstored key is AT its default (index() shows the default),
+            // so saving the form unchanged is not a change — no audit row,
+            // no row written. Otherwise every newly deployed setting would
+            // log a spurious "'' -> default" the first time anyone saves.
+            $old = (string) (Setting::get($spec['key']) ?? ($spec['default'] ?? ''));
 
             if ($new === $old) {
                 continue;
