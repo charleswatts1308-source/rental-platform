@@ -4,6 +4,16 @@ Human-readable mirror of what is deployed where. The DB `migrations`
 table is the source of truth; this file is reconciled against
 `php artisan migrate:status` at each deploy (CLAUDE.md "Deployment ledger").
 
+**Reconcile status (26 Nov 2026):** **BOTH BOXES AT `3e8bbd3`** (merge of
+go-live-prep: new homepage, The Long Game + login-only Members tab, #91
+How It Works at /how-it-works with 301 from the old address, Background
+per-figure sources, green auth headers, How It Works Sign Up for guests).
+**No migrations in the release** — still 50 on each; `migrate:status` NOT
+re-run this time (nothing to apply). Charlie deployed both via Toolkit
+Deploy and checked both: "all good". gafol first, then prod. SSH still
+down (HUK say nothing blocked; GitHub port 22 reachable from here, so the
+block is specific to their server — our IP 86.20.255.169 sent to them).
+Previous header, superseded, left as written:
 **Reconcile status (13 Nov 2026, evening):** **BOTH BOXES AT `ccaca88`,
 50 migrations Ran on each, none pending** (admin dashboard + #92;
 reconciled against `migrate:status` on both). Previous header,
