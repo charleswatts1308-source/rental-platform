@@ -146,6 +146,12 @@ Route::get('/how-it-works', fn () => view('members.how-it-works'))->name('how-it
 // working with a permanent redirect.
 Route::permanentRedirect('/members/how-it-works', '/how-it-works');
 
+// Members pages — PUBLIC on purpose: the homepage ("Our Members pages
+// explain") sends visitors here before they sign up. Members tab in the nav.
+Route::prefix('members')->name('members.')->group(function () {
+    Route::get('/the-long-game', fn () => view('members.the-long-game'))->name('long-game');
+});
+
 // Error pages, on demand — #57. Three of the four could not be walked:
 // 419 needs an expired session, 413 needs JavaScript disabled now that the
 // create form refuses an over-budget selection before it submits, and 500

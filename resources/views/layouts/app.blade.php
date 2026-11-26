@@ -277,6 +277,17 @@
                             <a class="nav-link text-dark" href="{{ route('prs-scale') }}">Background</a>
                         </li>
 
+                        {{-- Members pages: public, shown to everyone (the homepage
+                             points visitors here). 26 Nov 2026. --}}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="membersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Members
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="membersDropdown">
+                                <li><a class="dropdown-item" href="{{ route('members.long-game') }}">The Long Game</a></li>
+                            </ul>
+                        </li>
+
                         {{-- Signed-in area. Guarded by @auth: it sits behind
                              auth+verified, so showing it to a guest only produced a
                              bounce to the login page with no explanation.
