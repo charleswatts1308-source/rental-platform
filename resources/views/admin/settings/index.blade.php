@@ -33,14 +33,17 @@
     @foreach($settings as $setting)
         <div class="mb-3 row">
             <label for="{{ $setting['field'] }}" class="col-sm-5 col-form-label">{{ $setting['label'] }}</label>
-            <div class="col-sm-4">
+            {{-- Value column fills the rest of the row so the help text reads
+                 as lines, not a narrow wrapped strip; the control itself is
+                 capped so it does not stretch with it. --}}
+            <div class="col-sm-7">
                 @if($setting['type'] === 'flag')
-                    <select class="form-select" id="{{ $setting['field'] }}" name="{{ $setting['field'] }}">
+                    <select class="form-select" style="max-width: 12rem;" id="{{ $setting['field'] }}" name="{{ $setting['field'] }}">
                         <option value="0" @selected(old($setting['field'], $setting['value']) === '0')>No</option>
                         <option value="1" @selected(old($setting['field'], $setting['value']) === '1')>Yes</option>
                     </select>
                 @else
-                    <input type="number" step="1" class="form-control"
+                    <input type="number" step="1" class="form-control" style="max-width: 12rem;"
                            min="{{ $setting['min'] ?? 1 }}"
                            @isset($setting['max']) max="{{ $setting['max'] }}" @endisset
                            id="{{ $setting['field'] }}" name="{{ $setting['field'] }}"
