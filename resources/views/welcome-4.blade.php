@@ -20,7 +20,7 @@
 
     <p class="mb-4">Connected you’d be impressive</p>
 
-    <p class="mb-4">The Renter’s Rights Act has set you free</p>
+    <p class="mb-4">The Renters’ Rights Act has set you free</p>
 
     <p class="mb-4">We’re here to help you make the most of it</p>
 
