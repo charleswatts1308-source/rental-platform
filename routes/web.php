@@ -146,9 +146,10 @@ Route::get('/how-it-works', fn () => view('members.how-it-works'))->name('how-it
 // working with a permanent redirect.
 Route::permanentRedirect('/members/how-it-works', '/how-it-works');
 
-// Members pages — PUBLIC on purpose: the homepage ("Our Members pages
-// explain") sends visitors here before they sign up. Members tab in the nav.
-Route::prefix('members')->name('members.')->group(function () {
+// Members pages — LOGIN REQUIRED (Charlie, 26 Nov 2026). auth only, not
+// verified: a just-registered user who has not clicked the verify link can
+// still read them, so the nav tab (shown @auth) never leads to a bounce.
+Route::middleware('auth')->prefix('members')->name('members.')->group(function () {
     Route::get('/the-long-game', fn () => view('members.the-long-game'))->name('long-game');
 });
 

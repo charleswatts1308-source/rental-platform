@@ -101,12 +101,6 @@ the minimum.</p>
 
 <p>How many is enough? Nobody knows. But every case adds to it, and it starts with yours.</p>
 
-@guest
-    <p class="mt-4">
-        <a href="{{ route('register') }}" class="btn btn-primary">Sign Up</a>
-    </p>
-@endguest
-
 <hr class="my-4">
 
 <p class="text-muted small mb-0">This page is general information, not legal advice. Before

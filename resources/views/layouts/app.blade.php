@@ -277,8 +277,9 @@
                             <a class="nav-link text-dark" href="{{ route('prs-scale') }}">Background</a>
                         </li>
 
-                        {{-- Members pages: public, shown to everyone (the homepage
-                             points visitors here). 26 Nov 2026. --}}
+                        {{-- Members pages: signed-in users only (Charlie, 26 Nov
+                             2026). The routes need auth, so the tab shows @auth. --}}
+                        @auth
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle text-dark" href="#" id="membersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Members
@@ -287,6 +288,7 @@
                                 <li><a class="dropdown-item" href="{{ route('members.long-game') }}">The Long Game</a></li>
                             </ul>
                         </li>
+                        @endauth
 
                         {{-- Signed-in area. Guarded by @auth: it sits behind
                              auth+verified, so showing it to a guest only produced a
