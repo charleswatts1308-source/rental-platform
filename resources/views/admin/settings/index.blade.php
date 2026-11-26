@@ -31,6 +31,10 @@
     @method('PUT')
 
     @foreach($settings as $setting)
+        @if(!empty($setting['section']))
+            <hr class="my-4 border-3 opacity-100" style="color: #047857;">
+            <h2 class="h5 mb-3">{{ $setting['section'] }}</h2>
+        @endif
         <div class="mb-3 row">
             <label for="{{ $setting['field'] }}" class="col-sm-5 col-form-label">{{ $setting['label'] }}</label>
             {{-- Value column fills the rest of the row so the help text reads

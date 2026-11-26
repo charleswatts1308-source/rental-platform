@@ -78,6 +78,8 @@ class SettingController extends Controller
             // legitimate value where it means "off" — hence `range`.
             [
                 'key' => 'engagement.enabled',
+                // Starts a new group on the page: green divider + heading.
+                'section' => 'Follow-up emails to members',
                 'label' => 'Follow-up emails: switched on',
                 'type' => 'flag',
                 'default' => '0',
