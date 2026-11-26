@@ -6,8 +6,8 @@
 
 {{-- 26 Nov 2026 — Charlie's attention-grabbing rewrite, text exactly as he
      gave it. Deliberately unsourced on this page (his ruling: this is the
-     hook; the sourced figures live on Background, which "See what we mean"
-     links to). The 30 Sep version is archived at
+     hook). "And see what we mean" beside Sign up is plain text, not a link,
+     by his choice. The 30 Sep version is archived at
      content-archive/home-26-november-2026.blade.php. --}}
 
 <div class="py-4">
