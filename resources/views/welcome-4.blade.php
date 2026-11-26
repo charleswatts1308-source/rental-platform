@@ -26,7 +26,7 @@
 
     @guest
         <a href="{{ route('register') }}" class="btn btn-primary btn-lg">Sign up</a>
-        <a href="{{ route('prs-scale') }}" class="ms-3">See what we mean</a>
+        <span class="ms-3">And see what we mean</span>
 
         <p class="text-muted small mt-3 mb-0">
             Already with us? <a href="{{ route('login') }}">Log in</a>.
