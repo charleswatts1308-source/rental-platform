@@ -157,6 +157,9 @@ Route::middleware('signed')->group(function () {
 // verified: a just-registered user who has not clicked the verify link can
 // still read them, so the nav tab (shown @auth) never leads to a bounce.
 Route::middleware('auth')->prefix('members')->name('members.')->group(function () {
+    // Member dashboard (27 Nov 2026). At /members, not /dashboard — that
+    // address is a cached 301 to /cases (see above).
+    Route::get('/', fn () => view('members.index'))->name('index');
     Route::get('/the-long-game', fn () => view('members.the-long-game'))->name('long-game');
 });
 
