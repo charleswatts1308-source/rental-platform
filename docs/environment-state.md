@@ -4,6 +4,12 @@ Human-readable mirror of what is deployed where. The DB `migrations`
 table is the source of truth; this file is reconciled against
 `php artisan migrate:status` at each deploy (CLAUDE.md "Deployment ledger").
 
+**Reconcile status (27 Nov 2026, late):** **BOTH BOXES AT `04d6204`**
+(follow-up emails to members, switch OFF; member Dashboard at /members;
+readable outline buttons). **52 migrations Ran on each, none pending**,
+reconciled against `migrate:status` on both. Deployed by Charlie via
+Toolkit, gafol first, then prod. SSH still down. Previous header,
+superseded, left as written:
 **Reconcile status (26 Nov 2026):** **BOTH BOXES AT `3e8bbd3`** (merge of
 go-live-prep: new homepage, The Long Game + login-only Members tab, #91
 How It Works at /how-it-works with 301 from the old address, Background
@@ -106,6 +112,20 @@ what ran, so that is not drift and should not be "fixed".
   24 Aug.
 
 ## gafol — permanent staging (gafol.rent) — ✅ BACK ON MAIN (4 Sep 2026)
+### Deploy 27 Nov 2026 — gafol to `04d6204` — follow-up emails + member Dashboard
+- **Route:** Charlie via Plesk (SSH still blocked HUK-side). Toolkit
+  Deployment tab → Deploy (pull + composer), then Toolkit Artisan:
+  `migrate --force`, `migrate:status`, `db:table engagement_messages`,
+  `config:show app.url`, `config:cache`.
+- **Migrations:** 2 applied, batch [11]:
+  `2026_11_26_100000_create_engagement_messages_table`,
+  `2026_11_26_100100_seed_followup_templates`. **52 Ran, none pending**
+  (reconciled against `migrate:status`).
+- **Verified:** `engagement_messages` built as intended (5 cols, plain
+  `datetime` sent_at, 3 indexes + PK, FKs user cascade / case set null).
+  `app.url` = `https://gafol.rent`.
+- **Switch:** `engagement.enabled` left OFF (default).
+
 ### Deploy 13 Nov 2026 — gafol to `ccaca88` — admin dashboard + snag #92
 
 - **What:** `--no-ff` merge of `feature/admin-dashboard`: new read-only
@@ -815,6 +835,25 @@ nothing by itself. Its database `ukrenter_dotrent_db` held 28 tables.
   (staging), renters.rent (production), and main.
 
 ## renters.rent — production (NEW sibling build) — ✅ LIVE (hardening green)
+### Deploy 27 Nov 2026 — prod to `04d6204` — follow-up emails + member Dashboard
+- **Route:** Charlie via Plesk (SSH still blocked HUK-side). Toolkit
+  Deployment tab → Deploy (pull + composer), then Toolkit Artisan:
+  `migrate --force`, `migrate:status`, `db:table engagement_messages`,
+  `config:show app.url`, `config:cache`. gafol done first.
+- **Migrations:** 2 applied, batch [8]:
+  `2026_11_26_100000_create_engagement_messages_table`,
+  `2026_11_26_100100_seed_followup_templates`. **52 Ran, none pending**
+  (reconciled against `migrate:status`).
+- **Verified:** `engagement_messages` built as intended (5 cols, plain
+  `datetime` sent_at, 3 indexes + PK, FKs user cascade / case set null);
+  same as gafol and dev MariaDB. `app.url` = `https://renters.rent`
+  (follow-up mail links come from the CLI, so this matters).
+- **Switch:** `engagement.enabled` left OFF (default). Nothing sends until
+  Charlie turns it on.
+- **In the release:** follow-up emails (sweep, stop link, settings group),
+  member Dashboard at /members (nav "Dashboard"), readable
+  outline-secondary buttons. Snag #95 open.
+
 ### Deploy 13 Nov 2026 — prod to `ccaca88` — admin dashboard + snag #92
 
 - **Method (Charlie, Plesk; SSH down):** Toolkit Deploy, then Artisan tab

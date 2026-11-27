@@ -20,7 +20,7 @@ Charlie away for a few days).
 
 ## Where everything is, right now
 
-- **27 Nov (late): MERGED to main, deploy in progress.** main = follow-up
+- **27 Nov (late): MERGED + DEPLOYED, BOTH BOXES AT `04d6204`, 52 migrations each.** main = follow-up
   emails + member Dashboard (/members, nav "Dashboard", replaces the
   Members dropdown) + readable outline-secondary buttons. Suite 969 green.
   Mailpit review passed (sends, links, stop link). Local .env APP_URL now
