@@ -5,8 +5,8 @@ The `docs/` folder has many files and many are stale — this index says
 which to trust and which to ignore, so you don't re-derive state from a
 superseded doc. It is a **router, not a record**: keep it short.
 
-**Last updated:** 2026-10-26 (end of the 24–26 Oct content session;
-Charlie away for a few days).
+**Last updated:** 2026-11-27 (follow-up emails + member Dashboard deployed
+to both boxes).
 
 > **Pruned 15 Sep 2026.** This file had grown to 542 lines of discharged
 > history — the #24/#49/#59 build, the 23 Aug capture run, the #25
@@ -19,14 +19,19 @@ Charlie away for a few days).
 ---
 
 ## Where everything is, right now
-
-- **27 Nov (late): MERGED + DEPLOYED, BOTH BOXES AT `04d6204`, 52 migrations each.** main = follow-up
+- **27 Nov (late): MERGED + DEPLOYED, BOTH BOXES AT `04d6204`, 52
+  migrations each; Charlie walked both, "all good".** main = follow-up
   emails + member Dashboard (/members, nav "Dashboard", replaces the
-  Members dropdown) + readable outline-secondary buttons. Suite 969 green.
-  Mailpit review passed (sends, links, stop link). Local .env APP_URL now
-  http://127.0.0.1:8000 (CLI mail used http://localhost). Snag #95 (two
-  follow-ups in a day on a repeat run) left for later by Charlie. Deploy
-  via Plesk (SSH still blocked HUK-side): 2 migrations, check app.url on
+  Members dropdown; Case types card + Documents list) + readable
+  outline-secondary buttons. Suite 969 green. Mailpit review passed
+  (sends, links, stop link). Local .env APP_URL now http://127.0.0.1:8000
+  (CLI mail used http://localhost). ➡ ledger 27 Nov entries.
+  **NEXT, Charlie decides:** (1) when to set engagement.enabled = Yes on
+  prod (gafol first; daily sweep then sends); (2) snag #95 (two follow-ups
+  in a day on a repeat run): fix before or after switching on; (3) wording
+  on the Dashboard (Repairs line, two document blurbs) is my first draft;
+  (4) chase HUK on SSH. Merged branches feature/engagement-followups and
+  feature/member-dashboard can be deleted.
   each box, switch stays OFF. Ledger is the record of what landed.
 - **26 Nov (end of day): FOLLOW-UP EMAILS built on branch
   `feature/engagement-followups`, NOT merged.** Suite 964 green; MariaDB

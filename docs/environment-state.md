@@ -8,7 +8,8 @@ table is the source of truth; this file is reconciled against
 (follow-up emails to members, switch OFF; member Dashboard at /members;
 readable outline buttons). **52 migrations Ran on each, none pending**,
 reconciled against `migrate:status` on both. Deployed by Charlie via
-Toolkit, gafol first, then prod. SSH still down. Previous header,
+Toolkit, gafol first, then prod; Charlie walked both: "all good" (Dashboard
+nav, dark outline buttons, follow-up switch No). SSH still down. Previous header,
 superseded, left as written:
 **Reconcile status (26 Nov 2026):** **BOTH BOXES AT `3e8bbd3`** (merge of
 go-live-prep: new homepage, The Long Game + login-only Members tab, #91
@@ -125,6 +126,8 @@ what ran, so that is not drift and should not be "fixed".
   `datetime` sent_at, 3 indexes + PK, FKs user cascade / case set null).
   `app.url` = `https://gafol.rent`.
 - **Switch:** `engagement.enabled` left OFF (default).
+- **Site check:** Charlie, 27 Nov: "all good" (Dashboard nav, dark outline
+  buttons, follow-up switch No).
 
 ### Deploy 13 Nov 2026 — gafol to `ccaca88` — admin dashboard + snag #92
 
@@ -853,6 +856,8 @@ nothing by itself. Its database `ukrenter_dotrent_db` held 28 tables.
 - **In the release:** follow-up emails (sweep, stop link, settings group),
   member Dashboard at /members (nav "Dashboard"), readable
   outline-secondary buttons. Snag #95 open.
+- **Site check:** Charlie, 27 Nov: "all good" (Dashboard nav, dark outline
+  buttons, follow-up switch No).
 
 ### Deploy 13 Nov 2026 — prod to `ccaca88` — admin dashboard + snag #92
 
