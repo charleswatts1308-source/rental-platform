@@ -65,6 +65,21 @@
         --bs-btn-active-border-color: #065f46;
         --bs-btn-focus-shadow-rgb: 4, 120, 87;
     }
+    /* Light-mode outline-secondary (27 Nov 2026): Spacelab draws it as a
+       pale grey border + pale grey text, which read as faint/disabled on
+       white (Cases page: Register a property, Landlord, Property, account
+       menu). Text now matches the nav items; border mid grey. */
+    html:not(.theme-dark) .btn.btn-outline-secondary {
+        --bs-btn-color: rgba(var(--bs-dark-rgb), 1); /* same as the .text-dark nav items */
+        --bs-btn-border-color: #6c757d;
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: #6c757d;
+        --bs-btn-hover-border-color: #6c757d;
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #5c636a;
+        --bs-btn-active-border-color: #565e64;
+        --bs-btn-focus-shadow-rgb: 108, 117, 125;
+    }
 
     /* ---- Darkly only ---- */
     .theme-dark .btn.btn-outline-primary {
