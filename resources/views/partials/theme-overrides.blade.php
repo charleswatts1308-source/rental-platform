@@ -67,8 +67,9 @@
     }
     /* Light-mode outline-secondary (27 Nov 2026): Spacelab draws it as a
        pale grey border + pale grey text, which read as faint/disabled on
-       white (Cases page: Register a property, Landlord, Property, account
-       menu). Text now matches the nav items; border mid grey. */
+       white (Cases page header and property buttons, account menu). Text
+       now matches the nav items; border mid grey. Keep this note free of
+       auth words: it renders into the error pages (ErrorPagesTest #57). */
     html:not(.theme-dark) .btn.btn-outline-secondary {
         --bs-btn-color: rgba(var(--bs-dark-rgb), 1); /* same as the .text-dark nav items */
         --bs-btn-border-color: #6c757d;

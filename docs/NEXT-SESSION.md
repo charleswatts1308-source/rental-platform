@@ -20,6 +20,14 @@ Charlie away for a few days).
 
 ## Where everything is, right now
 
+- **27 Nov (late): MERGED to main, deploy in progress.** main = follow-up
+  emails + member Dashboard (/members, nav "Dashboard", replaces the
+  Members dropdown) + readable outline-secondary buttons. Suite 969 green.
+  Mailpit review passed (sends, links, stop link). Local .env APP_URL now
+  http://127.0.0.1:8000 (CLI mail used http://localhost). Snag #95 (two
+  follow-ups in a day on a repeat run) left for later by Charlie. Deploy
+  via Plesk (SSH still blocked HUK-side): 2 migrations, check app.url on
+  each box, switch stays OFF. Ledger is the record of what landed.
 - **26 Nov (end of day): FOLLOW-UP EMAILS built on branch
   `feature/engagement-followups`, NOT merged.** Suite 964 green; MariaDB
   check done on dev (2 migrations: engagement_messages table +
