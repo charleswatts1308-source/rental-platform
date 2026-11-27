@@ -62,6 +62,9 @@ Charlie away for a few days).
   whether KEY-based SSH is still allowed / port 22 firewalled. He values
   SSH (agentic operation): if HUK refuse, options are Plesk via browser
   automation, or a host with our own SSH. Plesk route meanwhile.
+  **Retested 27 Nov** after a router reconnect: still times out on 22.
+  DNS, HTTPS and Plesk :8443 on the same host all answer, so it is HUK-side
+  filtering of SSH. Public IP that day: 86.20.255.169 (give HUK this).
 - **6 Nov: PROD REBUILT THROUGH TOOLKIT, the deploy disparity is CLOSED.**
   Both boxes now deploy from Toolkit's Deployment tab with composer
   included. ➡ `deploy-pipeline-divergence.md` §11, ledger prod entry for
