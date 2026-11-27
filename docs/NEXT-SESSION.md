@@ -20,6 +20,20 @@ Charlie away for a few days).
 
 ## Where everything is, right now
 
+- **26 Nov (end of day): FOLLOW-UP EMAILS built on branch
+  `feature/engagement-followups`, NOT merged.** Suite 964 green; MariaDB
+  check done on dev (2 migrations: engagement_messages table +
+  users.engagement_opt_out_at; seed of 3 followup_* templates). Dev has
+  both migrations APPLIED (for review). Settings page tidied (wider value
+  column, green-divider group headings "Landlord silence" / "Follow-up
+  emails to members"). NEXT: Charlie switches engagement.enabled = Yes on
+  dev Settings; I run `php artisan engagement:sweep`; he reads the mails
+  in Mailpit (start `C:\mailpit\mailpit.exe`, UI :8025) and tries the stop
+  link. Then merge (--no-ff), push, deploy BOTH boxes WITH
+  `migrate --force` (2 new migrations) + information_schema column check
+  on each, ledger. Switch stays OFF on live boxes until Charlie decides.
+- **26 Nov: both boxes at `3e8bbd3`** (homepage, The Long Game + login-only
+  Members tab, #91, Background sources, green auth headers). Ledger done.
 - **NEXT SESSION = GO-LIVE PREP (agreed 13 Nov).** Charlie wants to set
   `REGISTRATION_OPEN_TO_ALL=true` on prod (the ONLY gate; leave the
   allowlist in place; `config:cache`; check `config:show
@@ -48,6 +62,9 @@ Charlie away for a few days).
   whether KEY-based SSH is still allowed / port 22 firewalled. He values
   SSH (agentic operation): if HUK refuse, options are Plesk via browser
   automation, or a host with our own SSH. Plesk route meanwhile.
+  **Retested 27 Nov** after a router reconnect: still times out on 22.
+  DNS, HTTPS and Plesk :8443 on the same host all answer, so it is HUK-side
+  filtering of SSH. Public IP that day: 86.20.255.169 (give HUK this).
 - **6 Nov: PROD REBUILT THROUGH TOOLKIT, the deploy disparity is CLOSED.**
   Both boxes now deploy from Toolkit's Deployment tab with composer
   included. ➡ `deploy-pipeline-divergence.md` §11, ledger prod entry for

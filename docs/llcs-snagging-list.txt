@@ -5037,3 +5037,25 @@ Fix:         Skip /offline in TrackPageViews (path exclusion list; also
 
 NOT STARTED. No code written.
 --------------------------------------------------------------------
+
+#95
+Page:        Follow-up emails to members (engagement:sweep) — dev, branch
+             feature/engagement-followups
+Severity:    minor (duplicate mail on a repeat run; nothing lost)
+Date:        27 Nov 2026 — found on Charlie's Mailpit review: sweep run
+             twice a minute apart.
+Saw:         "One email per member per run, so nobody gets two in a day"
+             only holds within a single run. A member with several open
+             cases gets one progress email per run, so a second run the
+             same day sends a second "where things stand" for the next
+             case (tenant7, walk@inbox.test, jimmy@jones.com got two each).
+             Same mechanism means 3 open cases = 3 days of single updates.
+Expected:    At most one follow-up email per member per calendar day,
+             however many times the sweep runs.
+Fix:         Skip any member with an engagement_messages row sent today
+             (same $now). Test: two sweeps same $now, member with 2 open
+             cases -> one email. Optional later: one combined progress
+             email listing all open cases (template rework).
+
+NOT STARTED. No code written. Charlie: leave it for now (27 Nov).
+--------------------------------------------------------------------

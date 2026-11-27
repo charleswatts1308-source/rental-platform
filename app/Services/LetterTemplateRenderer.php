@@ -53,6 +53,12 @@ class LetterTemplateRenderer
         // #81 — link to the create-case form, passed by the welcome email
         // sent on email verification.
         'start_case_url',
+        // Follow-up journey (26 Nov 2026) — passed by FollowUpSweep.
+        'case_url',
+        'letters_sent',
+        'days_waiting',
+        'next_step',
+        'long_game_url',
     ];
 
     /**

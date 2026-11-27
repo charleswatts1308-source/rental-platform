@@ -37,6 +37,12 @@
     </div>
 </div>
 
+<p class="mb-4">
+    Follow-up emails: <strong>{{ $followups['enabled'] ? 'on' : 'off' }}</strong> ·
+    {{ $followups['this_week'] }} sent this week ({{ $followups['total'] }} in all) ·
+    {{ $followups['opted_out'] }} opted out
+</p>
+
 <h2 class="h5">Cases by status</h2>
 <div class="table-responsive mb-4">
     <table class="table table-sm w-auto">

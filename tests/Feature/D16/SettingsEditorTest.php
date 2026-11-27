@@ -147,6 +147,13 @@ function validSettingsPayload(array $overrides = []): array
         // #73 — tenant replies carry their own ceiling, as the attachment
         // policy always said they should.
         'attachments_reply_max' => 1,
+        // Follow-up emails (26 Nov 2026) — submitted at their defaults.
+        'engagement_enabled' => '0',
+        'engagement_not_started_first_days' => 3,
+        'engagement_not_started_second_days' => 10,
+        'engagement_not_started_max' => 2,
+        'engagement_progress_interval_days' => 14,
+        'engagement_daily_cap' => 50,
     ], $overrides);
 }
 
