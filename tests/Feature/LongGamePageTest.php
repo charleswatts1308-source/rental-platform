@@ -23,12 +23,16 @@ it('serves The Long Game to a signed-in user, verified or not', function () {
         ->assertOk();
 });
 
-it('shows the Members tab only to signed-in users', function () {
-    $link = 'href="' . route('members.long-game') . '"';
+// 27 Nov 2026: the Members dropdown became one "Dashboard" nav link to
+// /members; The Long Game is now reached from the dashboard's Documents list
+// (asserted in MemberDashboardTest). The guest/signed-in split is unchanged.
+it('shows the Dashboard tab only to signed-in users', function () {
+    $link = 'href="' . route('members.index') . '"';
 
-    $this->get('/')->assertDontSee($link, false)->assertDontSee('membersDropdown', false);
+    $this->get('/')->assertDontSee($link, false);
 
     $this->actingAs(User::factory()->create())
         ->get('/how-it-works')
-        ->assertSee($link, false);
+        ->assertSee($link, false)
+        ->assertSee('>Dashboard</a>', false);
 });

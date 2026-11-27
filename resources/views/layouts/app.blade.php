@@ -278,15 +278,13 @@
                         </li>
 
                         {{-- Members pages: signed-in users only (Charlie, 26 Nov
-                             2026). The routes need auth, so the tab shows @auth. --}}
+                             2026). The routes need auth, so the tab shows @auth.
+                             27 Nov: the Members dropdown became one "Dashboard"
+                             link to the member dashboard (/members), which lists
+                             The Long Game under Documents. --}}
                         @auth
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle text-dark" href="#" id="membersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Members
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="membersDropdown">
-                                <li><a class="dropdown-item" href="{{ route('members.long-game') }}">The Long Game</a></li>
-                            </ul>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{{ route('members.index') }}">Dashboard</a>
                         </li>
                         @endauth
 
