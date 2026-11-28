@@ -42,12 +42,12 @@
 
 <ul class="list-group mb-4">
     <li class="list-group-item">
-        <a href="{{ route('members.long-game') }}">The Long Game</a>
-        <span class="text-body-secondary"> — how members build a record, negotiate, and only deduct as a last resort.</span>
+        <a href="{{ route('members.outcomes') }}">Outcomes</a>
+        <span class="text-body-secondary"> — what to expect through stages of the process</span>
     </li>
     <li class="list-group-item">
-        <a href="{{ route('how-it-works') }}">How It Works</a>
-        <span class="text-body-secondary"> — the process from first notice to resolution.</span>
+        <a href="{{ route('repair-service') }}">Repair Service</a>
+        <span class="text-body-secondary"> — the process from first notice to resolution</span>
     </li>
 </ul>
 

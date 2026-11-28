@@ -30,14 +30,14 @@ it('lists Repairs as a case type with a link to raise one', function () {
         ->assertSee('href="' . route('cases.create') . '"', false);
 });
 
-it('lists The Long Game and How It Works under Documents, each with an explanation', function () {
+it('lists Outcomes and Repair Service under Documents, each with an explanation', function () {
     $this->actingAs(User::factory()->create())
         ->get('/members')
         ->assertSeeInOrder([
             'Documents',
-            'href="' . route('members.long-game') . '"',
-            'only deduct as a last resort',
-            'href="' . route('how-it-works') . '"',
+            'href="' . route('members.outcomes') . '"',
+            'what to expect through stages of the process',
+            'href="' . route('repair-service') . '"',
             'first notice to resolution',
         ], false);
 });

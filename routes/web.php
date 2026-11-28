@@ -14,19 +14,20 @@ use App\Http\Controllers\PropertyDocumentController;
 use App\Http\Controllers\PropertyLandlordContactController;
 use App\Http\Controllers\Webhooks\MailgunDeliveryEventController;
 use App\Http\Controllers\Webhooks\MailgunInboundController;
+use App\Support\ContentPage;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/about', function () {
-    return view('about');
-});
+// Content pages: words in content/*.md, rendered by App\Support\ContentPage
+// (28 Nov 2026) so Charlie can edit them in VS Code.
+Route::get('/about', fn () => ContentPage::view('about'));
 
 // Landing page for a landlord who has just received a repair notice and is
 // asking "who are these people?". Reached from the email footer, but named
 // and linked in the nav so it can be typed directly — a suspicious reader
 // should not have to click a link in the message they are suspicious of.
-Route::get('/landlords', fn () => view('landlords'))->name('landlords');
+Route::get('/landlords', fn () => ContentPage::view('landlords'))->name('landlords');
 
 // Scope and size of the PRS — tables, sources, no argument. In the nav as
 // "Background" since 4 Oct 2026; the page heading leads with the same word so
@@ -36,19 +37,13 @@ Route::get('/prs', fn () => view('prs-scale'))->name('prs-scale');
 // PWA offline fallback — served by the service worker when a navigation fails.
 Route::get('/offline', fn () => view('offline'))->name('offline');
 
-Route::get('/privacy', function () {
-    return view('privacy');
-});
+Route::get('/privacy', fn () => ContentPage::view('privacy'));
 
-Route::get('/cookies', function () {
-    return view('cookies');
-});
+Route::get('/cookies', fn () => ContentPage::view('cookies'));
 
 // welcome-3 (the "Erin" homepage) retired 18 Jul 2026 — archived at
 // /content-archive/homepage-erin-18-july-2026.
-Route::get('/', function () {
-    return view('welcome-4');
-});
+Route::get('/', fn () => ContentPage::view('home'));
 
 // The dashboard was removed on 4 Oct 2026 and /cases took over its duties:
 // it is now the post-verification landing page and the site's only signed-in
@@ -137,14 +132,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 });
 
-// How It Works — single public page (The Process + Whoever You Are +
-// Whatever Property + Where This Can Lead as stacked sections). Public, so
-// it lives at the top level (#91). The view file stays under members/.
-Route::get('/how-it-works', fn () => view('members.how-it-works'))->name('how-it-works');
+// Repair Service (was "How It Works" until 28 Nov 2026) — single public
+// page, words in content/repair-service.md. Public, so it lives at the top
+// level (#91).
+Route::get('/repair-service', fn () => ContentPage::view('repair-service'))->name('repair-service');
 
-// #91 — the old address may be in sent emails and bookmarks; keep it
-// working with a permanent redirect.
-Route::permanentRedirect('/members/how-it-works', '/how-it-works');
+// Both earlier addresses may be in sent emails and bookmarks; keep them
+// working with permanent redirects (#91, and the 28 Nov 2026 rename).
+Route::permanentRedirect('/how-it-works', '/repair-service');
+Route::permanentRedirect('/members/how-it-works', '/repair-service');
 
 // Follow-up emails: "Stop these follow-up emails" link (signed, no login).
 // GET shows a confirm button; POST opts out — scanners fetch GET links.
@@ -160,8 +156,14 @@ Route::middleware('auth')->prefix('members')->name('members.')->group(function (
     // Member dashboard (27 Nov 2026). At /members, not /dashboard — that
     // address is a cached 301 to /cases (see above).
     Route::get('/', fn () => view('members.index'))->name('index');
-    Route::get('/the-long-game', fn () => view('members.the-long-game'))->name('long-game');
+    // Outcomes (was "The Long Game" at /members/the-long-game until 28 Nov 2026).
+    Route::get('/outcomes', fn () => ContentPage::view('members/outcomes'))->name('outcomes');
 });
+
+// The old address is in follow-up emails already rendered and in bookmarks;
+// keep it working. Redirects to a login-required page, so guests still end
+// up at login.
+Route::permanentRedirect('/members/the-long-game', '/members/outcomes');
 
 // Error pages, on demand — #57. Three of the four could not be walked:
 // 419 needs an expired session, 413 needs JavaScript disabled now that the

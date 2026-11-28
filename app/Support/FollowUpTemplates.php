@@ -55,7 +55,7 @@ class FollowUpTemplates
 
 <p><a href="{{start_case_url}}" style="display: inline-block; padding: 10px 16px; background: #047857; color: #fff; text-decoration: none; border-radius: 4px;">Raise a repair case</a></p>
 
-<p>Want to know where this can lead? Read <a href="{{long_game_url}}">The Long Game</a> in the Members pages.</p>
+<p>Want to know where this can lead? Read <a href="{{long_game_url}}">Outcomes</a> in the Members pages.</p>
 
 <p>renters.rent</p>
 HTML;

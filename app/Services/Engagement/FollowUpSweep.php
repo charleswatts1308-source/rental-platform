@@ -206,7 +206,7 @@ class FollowUpSweep
         $vars = [
             'tenant_name' => $user->name,
             'start_case_url' => route('cases.create'),
-            'long_game_url' => route('members.long-game'),
+            'long_game_url' => route('members.outcomes'),
         ];
 
         if ($case === null) {
