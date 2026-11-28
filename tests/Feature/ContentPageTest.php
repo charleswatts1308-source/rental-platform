@@ -49,7 +49,7 @@ it('serves each content page from its text file', function (string $url, string 
     ['/privacy', 'privacy'],
     ['/cookies', 'cookies'],
     ['/landlords', 'landlords'],
-    ['/members/the-long-game', 'members/the-long-game'],
+    ['/members/outcomes', 'members/outcomes'],
 ]);
 
 it('uses the title line for the browser tab and keeps it off the page', function () {

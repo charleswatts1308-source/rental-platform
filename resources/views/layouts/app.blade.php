@@ -281,7 +281,7 @@
                              2026). The routes need auth, so the tab shows @auth.
                              27 Nov: the Members dropdown became one "Dashboard"
                              link to the member dashboard (/members), which lists
-                             The Long Game under Documents. --}}
+                             Outcomes under Documents. --}}
                         @auth
                         <li class="nav-item">
                             <a class="nav-link text-dark" href="{{ route('members.index') }}">Dashboard</a>

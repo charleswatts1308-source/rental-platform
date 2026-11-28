@@ -42,7 +42,7 @@
 
 <ul class="list-group mb-4">
     <li class="list-group-item">
-        <a href="{{ route('members.long-game') }}">The Long Game</a>
+        <a href="{{ route('members.outcomes') }}">Outcomes</a>
         <span class="text-body-secondary"> — how members build a record, negotiate, and only deduct as a last resort.</span>
     </li>
     <li class="list-group-item">

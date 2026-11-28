@@ -16,10 +16,10 @@
     .content-home { padding: 1.5rem 0; }
     .content-home p { margin-bottom: 1.5rem; }
 
-    .content-members-the-long-game h2 { font-size: calc(1.275rem + .3vw); margin-top: 0; margin-bottom: 1rem; }
-    @media (min-width: 1200px) { .content-members-the-long-game h2 { font-size: 1.5rem; } }
-    .content-members-the-long-game hr:not(.plain) { border-top-width: 3px; opacity: 1; color: #047857; }
-    .content-members-the-long-game li { margin-bottom: .5rem; }
+    .content-members-outcomes h2 { font-size: calc(1.275rem + .3vw); margin-top: 0; margin-bottom: 1rem; }
+    @media (min-width: 1200px) { .content-members-outcomes h2 { font-size: 1.5rem; } }
+    .content-members-outcomes hr:not(.plain) { border-top-width: 3px; opacity: 1; color: #047857; }
+    .content-members-outcomes li { margin-bottom: .5rem; }
 </style>
 
 <div class="content-page content-{{ $slug }}">

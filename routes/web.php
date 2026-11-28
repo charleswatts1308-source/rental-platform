@@ -156,8 +156,14 @@ Route::middleware('auth')->prefix('members')->name('members.')->group(function (
     // Member dashboard (27 Nov 2026). At /members, not /dashboard — that
     // address is a cached 301 to /cases (see above).
     Route::get('/', fn () => view('members.index'))->name('index');
-    Route::get('/the-long-game', fn () => ContentPage::view('members/the-long-game'))->name('long-game');
+    // Outcomes (was "The Long Game" at /members/the-long-game until 28 Nov 2026).
+    Route::get('/outcomes', fn () => ContentPage::view('members/outcomes'))->name('outcomes');
 });
+
+// The old address is in follow-up emails already rendered and in bookmarks;
+// keep it working. Redirects to a login-required page, so guests still end
+// up at login.
+Route::permanentRedirect('/members/the-long-game', '/members/outcomes');
 
 // Error pages, on demand — #57. Three of the four could not be walked:
 // 419 needs an expired session, 413 needs JavaScript disabled now that the

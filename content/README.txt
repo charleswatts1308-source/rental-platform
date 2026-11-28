@@ -12,7 +12,7 @@ about.md                    /about
 privacy.md                  /privacy
 cookies.md                  /cookies
 landlords.md                /landlords
-members/the-long-game.md    /members/the-long-game  (members only)
+members/outcomes.md         /members/outcomes  (members only)
 
 --------------------------------------------------------------------
 FORMATTING
