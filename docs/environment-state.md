@@ -4,6 +4,13 @@ Human-readable mirror of what is deployed where. The DB `migrations`
 table is the source of truth; this file is reconciled against
 `php artisan migrate:status` at each deploy (CLAUDE.md "Deployment ledger").
 
+**PROD REGISTRATION OPEN — TEMPORARY (28 Nov 2026, evening):** Charlie set
+`REGISTRATION_OPEN_TO_ALL=true` in prod `.env` + `config:cache`;
+`config:show app.registration_open_to_all` = true. For a few hours only (a
+demo); #42 registered address still outstanding, so this is NOT go-live.
+To revert: set it to `false`, `config:cache`, confirm `config:show` = false,
+then record the revert here. Allowlist line left in place.
+
 **Reconcile status (28 Nov 2026):** **BOTH BOXES AT `46d41a3`** (merge
 of feature/content-files: seven content pages served from `content/*.md`;
 How It Works -> Repair Service at /repair-service, 301 from /how-it-works
