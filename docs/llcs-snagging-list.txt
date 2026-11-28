@@ -4868,6 +4868,10 @@ Outlook still exposes the personal address; (2) admin screen allows ONE
 reply per message, so follow-ups cannot be answered there. Interim rule:
 answer follow-ups as a NEW mail from the stopgap Gmail (send-as info@),
 never Reply in Outlook. Full fix = the inbox phase above.
+DECIDED 28 Nov 2026 (Charlie): follow-ups land ONLY in the private
+mailbox and are never recorded on the platform (the forwarder logs just
+recipient + has_reply_to). "Weak but live with it for now." Not a
+go-live blocker; the inbox phase remains the eventual fix.
 --------------------------------------------------------------------
 
 
