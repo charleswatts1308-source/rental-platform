@@ -18,17 +18,21 @@ use Illuminate\Queue\SerializesModels;
  * had been told on screen "we will get back to you soon". That promise was
  * kept only by memory.
  *
- * REPLY-TO IS THE USER. That is the whole mechanism — answering from an
- * ordinary mail client reaches the person who wrote in, with no admin
- * screen and no threading to build. From is the service's own address, so
- * SPF and DKIM stay aligned to a domain Mailgun signs.
+ * #87/#88 (28 Nov 2026) — THIS IS AN ALERT, NOT A REPLY CHANNEL.
  *
- * Deliberately NOT the #30 rebuild. The August decision was a real
- * two-way threaded conversation; this is the cheap 90% while volume is
- * low, and it means the reply Charlie sends lives in his mailbox and NOT
- * in the platform. Same trade as the stage 1 enquiry forwarder, taken
- * knowingly. The token machinery from cases is what a real thread would
- * reuse if the volume ever justifies it.
+ * It used to set Reply-To to the user, so Charlie answered from his own
+ * mail client. That put his personal address in front of customers,
+ * quoted the internal staff box back at them, and left no record of the
+ * reply on the platform. The reply now goes from the admin contact screen
+ * (ContactReply, from info@, stored on the row).
+ *
+ * So there is deliberately NO Reply-To here. Hitting Reply out of habit
+ * goes to From — the service address — and never to the customer. The
+ * body links to the admin page instead. Nothing in it is written for a
+ * customer's eyes, because a customer should now never see it.
+ *
+ * Still not the full inbox: a customer's follow-up arrives through the
+ * enquiry forwarder, outside this screen. That is the later phase.
  */
 class ContactMessageReceived extends Mailable
 {
@@ -43,10 +47,6 @@ class ContactMessageReceived extends Mailable
     {
         return new Envelope(
             from: new Address($this->fromAddress, 'renters.rent contact form'),
-            replyTo: [new Address(
-                $this->contactMessage->user->email,
-                $this->contactMessage->user->name ?? '',
-            )],
             subject: 'Contact Us: '.$this->contactMessage->subject,
             tags: [app()->environment()],
         );
