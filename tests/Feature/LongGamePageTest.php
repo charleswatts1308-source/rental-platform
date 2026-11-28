@@ -15,8 +15,10 @@ it('serves The Long Game to a signed-in user, verified or not', function () {
     $this->actingAs(User::factory()->create())
         ->get('/members/the-long-game')
         ->assertOk()
-        ->assertSee('The Long Game')
-        ->assertSee('Do not simply stop paying rent.');
+        ->assertSee('The Long Game');
+    // The "Do not simply stop paying rent." check was dropped 28 Nov 2026:
+    // Charlie removed that section from content/members/the-long-game.md
+    // deliberately. Page words are his to edit (ContentPageTest follows them).
 
     $this->actingAs(User::factory()->unverified()->create())
         ->get('/members/the-long-game')
@@ -32,7 +34,7 @@ it('shows the Dashboard tab only to signed-in users', function () {
     $this->get('/')->assertDontSee($link, false);
 
     $this->actingAs(User::factory()->create())
-        ->get('/how-it-works')
+        ->get('/repair-service')
         ->assertSee($link, false)
         ->assertSee('>Dashboard</a>', false);
 });

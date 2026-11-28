@@ -44,7 +44,7 @@ it('serves each content page from its text file', function (string $url, string 
         ->assertSee('<title>'.e($t[1]).' - ', false);
 })->with([
     ['/', 'home'],
-    ['/how-it-works', 'how-it-works'],
+    ['/repair-service', 'repair-service'],
     ['/about', 'about'],
     ['/privacy', 'privacy'],
     ['/cookies', 'cookies'],

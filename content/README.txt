@@ -7,7 +7,7 @@ Live sites get it with the next deploy.
 
 File                        Page
 home.md                     Homepage  /
-how-it-works.md             /how-it-works
+repair-service.md           /repair-service
 about.md                    /about
 privacy.md                  /privacy
 cookies.md                  /cookies
@@ -20,7 +20,7 @@ FORMATTING
 First line      title: Some Words      -> the browser tab name
 # Heading       the big page heading (one per page)
 ## Heading      a section heading
-### Heading     a section heading (used on Landlords, How it works)
+### Heading     a section heading (used on Landlords, Repair Service)
 blank line      starts a new paragraph
 **words**       bold
 [words](/privacy)                 link within the site
@@ -35,7 +35,7 @@ blank line      starts a new paragraph
 --------------------------------------------------------------------
 DON'T TOUCH
 
-[[about-button]], [[home-buttons]], [[how-it-works-button]]
+[[about-button]], [[home-buttons]], [[repair-service-button]]
 These lines are where the Sign up / Raise a repair case buttons go.
 Move them if you like; don't change the spelling. A misspelt one stops
 the page loading on dev, so you'll see it straight away.

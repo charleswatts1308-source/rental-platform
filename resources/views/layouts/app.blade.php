@@ -177,7 +177,7 @@
         {{-- PERMANENT TWO-ROW HEADER (Charlie, 5 Oct 2026):
 
            Logo Renters                              loginname
-           How It Works     Background     Cases
+           Repair Service   Background     Cases
            ------------------------------------------------------
 
          Row 1 is identity - whose site this is, and who you are signed
@@ -270,7 +270,7 @@
                 <div class="navbar-collapse collapse header-nav-row" id="navbarSupportedContent">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="{{ route('how-it-works') }}">Repair Service</a>
+                            <a class="nav-link text-dark" href="{{ route('repair-service') }}">Repair Service</a>
                         </li>
 
                         <li class="nav-item">

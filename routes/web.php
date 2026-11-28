@@ -132,14 +132,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 });
 
-// How It Works — single public page (The Process + Whoever You Are +
-// Whatever Property + Where This Can Lead as stacked sections). Public, so
-// it lives at the top level (#91). The view file stays under members/.
-Route::get('/how-it-works', fn () => ContentPage::view('how-it-works'))->name('how-it-works');
+// Repair Service (was "How It Works" until 28 Nov 2026) — single public
+// page, words in content/repair-service.md. Public, so it lives at the top
+// level (#91).
+Route::get('/repair-service', fn () => ContentPage::view('repair-service'))->name('repair-service');
 
-// #91 — the old address may be in sent emails and bookmarks; keep it
-// working with a permanent redirect.
-Route::permanentRedirect('/members/how-it-works', '/how-it-works');
+// Both earlier addresses may be in sent emails and bookmarks; keep them
+// working with permanent redirects (#91, and the 28 Nov 2026 rename).
+Route::permanentRedirect('/how-it-works', '/repair-service');
+Route::permanentRedirect('/members/how-it-works', '/repair-service');
 
 // Follow-up emails: "Stop these follow-up emails" link (signed, no login).
 // GET shows a confirm button; POST opts out — scanners fetch GET links.

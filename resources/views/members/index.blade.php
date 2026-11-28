@@ -46,7 +46,7 @@
         <span class="text-body-secondary"> — how members build a record, negotiate, and only deduct as a last resort.</span>
     </li>
     <li class="list-group-item">
-        <a href="{{ route('how-it-works') }}">How It Works</a>
+        <a href="{{ route('repair-service') }}">Repair Service</a>
         <span class="text-body-secondary"> — the process from first notice to resolution.</span>
     </li>
 </ul>

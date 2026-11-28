@@ -2,30 +2,26 @@ title: About Us
 
 # About Us
 
-It’s me and the software that makes up the platform. That's us.
+It’s me and the software that makes up the platform. That's Us.
 
-The reason? I feel bad about the unfairness of multiple home ownership.
+The reason is simple. I feel bad about the extreme unfairness of multiple home ownership and crazily high rents.
 
-And this point in time, just after the Renters' Rights Act, is actually quite momentous.
+Also I believe that renters now have an opportunity to make a massive difference to their circumstances, because a law that has been enforced for 40 years has now been removed. Renters can now dare to make requests of their landlord. And who knows where that will take us.
 
-Renters have new powerful rights of possession.
+This point in time, the Renters' Rights Act, is momentous. Its time for you to Act.
 
-For the first time in 40 years renters can dare to make requests of their landlord.
+Your landlord has new obligations, can’t evict in response, must respond to your requests.
 
-Your landlord has new obligations, can’t evict in response, and must act.
-
-But to do it well you need the functions of a small office.
+You'll need the functions of a small office.
 
 Letters, record keeping, reminders, the new rule book.
 
-Most of us find this difficult at a personal level.
+And landlords will not offer, you do have to ask.
 
-And landlords will not offer; you do have to ask.
-
-So, I offer this simple platform to undertake your correspondence.
+So ... I offer this simple platform to undertake and pursue your correspondence. Please do use it.
 
 ---
 
-[How It Works](/how-it-works) sets out the process step by step.
+[Repair Service](/repair-service) sets out the process step by step.
 
 [[about-button]]

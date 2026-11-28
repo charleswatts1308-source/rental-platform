@@ -6,7 +6,7 @@ title: The Long Game
      solicitor / Shelter review before treating "The last resort" as final.
      Jurisdiction deliberately not stated (Wales still an open question). -->
 
-# The Long Game
+# Outcomes
 
 {.lead .fw-normal .mb-4}
 The Renters’ Rights Act changes the balance between you and your landlord.
@@ -36,50 +36,19 @@ not something your landlord is obliged to give you. Knowing which is which is ha
 
 ---
 
-## 3. Your landlord’s position
+## 3. Single Property Landlord
 
-Many landlords own just one property. They may have little spare money, and they did not take
-it on to spend their evenings arguing about a boiler.
 
-For a landlord like that, a tenant with a long written record of reasonable requests is a
-problem they would rather solve than fight. Ending a tenancy is slow, costly and stressful:
-months of lost rent, court fees, perhaps a solicitor, and an empty property at the end of it.
+Many landlords own just one property. They may have money and be willing to spend, other less so. Some will be selling the property. You can ask questions about their financial status and future plans. Remember you may be their pension.
 
 ---
 
-## 4. A better deal
-
-That is where a conversation can start. With your record behind you and your rent fully paid,
-you are in a strong position to propose a different arrangement — for example, a lower rent in
-return for you looking after small jobs yourself.
-
-Two things to know before you agree anything:
-
-- **Put it in writing.** A deal nobody wrote down is a deal nobody can
-  prove.
-- **Your landlord’s main repair duties stay with your landlord.** The law does
-  not let them be passed to you, whatever you sign. If the boiler fails or the roof leaks, it is
-  still theirs to fix. That protects you.
+## 4. Multiple Property Landlord
+Here the issues will be mainly focussed on the business aspects. 
 
 ---
 
-## 5. The last resort
-
-If your landlord is clearly in breach — a repair they are legally obliged to make, asked for
-in writing, again and again, and still ignored — the law allows you to have the work done
-yourself and take a reasonable cost from your rent.
-
-This is the very last step, and it has to be done properly: only for repairs your landlord
-must make, only after repeated written warnings, at a reasonable price, with quotes and receipts
-kept. Your record of letters is exactly the evidence it needs.
-
-**Do not simply stop paying rent.** Anything you hold back outside that narrow route
-counts as arrears, and once arrears pass a set level a court must give your landlord their home
-back. A clean rent record is your strongest position — protect it.
-
----
-
-## 6. Stronger together
+## 5. Stronger together
 
 One tenant with a record is a problem for one landlord. Many tenants with records change what
 landlords expect: that repairs will be asked for, properly and in writing, and that the minimum is
