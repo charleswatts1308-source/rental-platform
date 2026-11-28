@@ -58,8 +58,11 @@ class ContactMessageController extends Controller
             return;
         }
 
+        // refresh(): created_at is a database default (the model has no
+        // timestamps), so the in-memory copy from create() has none and
+        // the alert's "Received:" line rendered empty (#89).
         Mail::to($forwardTo)->send(new ContactMessageReceived(
-            $contactMessage->load('user'),
+            $contactMessage->refresh()->load('user'),
             ServiceAddress::contact(),
         ));
     }

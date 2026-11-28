@@ -4852,6 +4852,26 @@ change.
 
 STATUS: stopgap NOT STARTED (needs Charlie: Gmail account + Mailgun
 credential). Inbox phase NOT STARTED, no brief yet.
+
+28 Nov 2026 — FIRST-REPLY FIX BUILT (Charlie's "small version"), branch
+feature/contact-alert-admin-reply, NOT merged. Suite 970 green.
+ - The Contact Us forward is now an ALERT: no Reply-To (Reply goes to
+   info@, never to the customer), "Don't reply to this email — answer
+   from the admin page" + button to admin.contact-messages.show.
+ - Charlie replies from the existing admin screen (ContactReply: from
+   info@, stored as admin_reply/replied_at). No new screen was needed.
+ - Test that pinned Reply-To = customer REPLACED by one asserting the
+   opposite + the admin link (stronger, not weaker).
+REMAINING GAPS (told Charlie): (1) customer follow-ups arrive via the
+enquiry forwarder, whose Reply-To IS the sender — answering those from
+Outlook still exposes the personal address; (2) admin screen allows ONE
+reply per message, so follow-ups cannot be answered there. Interim rule:
+answer follow-ups as a NEW mail from the stopgap Gmail (send-as info@),
+never Reply in Outlook. Full fix = the inbox phase above.
+DECIDED 28 Nov 2026 (Charlie): follow-ups land ONLY in the private
+mailbox and are never recorded on the platform (the forwarder logs just
+recipient + has_reply_to). "Weak but live with it for now." Not a
+go-live blocker; the inbox phase remains the eventual fix.
 --------------------------------------------------------------------
 
 
@@ -4873,7 +4893,9 @@ Fix:         Reword the staff box to be harmless if quoted (or drop it —
              a client quoting; can make the quote innocuous. Becomes moot
              once the platform inbox (#87 direction) replaces forwarding.
 
-NOT STARTED. No code written.
+FIXED 28 Nov 2026 (branch feature/contact-alert-admin-reply, not
+merged): staff box removed. The alert is no longer replied to, so it is
+never quoted to a customer; test asserts the old wording is gone.
 --------------------------------------------------------------------
 
 
@@ -4888,7 +4910,10 @@ Fix:         Find why the timestamp renders empty in the
              header block shows it correctly, per the 19 Sep test).
              Add a test asserting the received time appears.
 
-NOT STARTED. No code written.
+FIXED 28 Nov 2026 (branch feature/contact-alert-admin-reply, not
+merged). Cause: contact_messages has no Eloquent timestamps; created_at
+is a DB default, and the alert was built from the in-memory model from
+create(), which never had it. notify() now refresh()es first. Test added.
 --------------------------------------------------------------------
 
 #90
