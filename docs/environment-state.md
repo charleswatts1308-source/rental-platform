@@ -4,6 +4,20 @@ Human-readable mirror of what is deployed where. The DB `migrations`
 table is the source of truth; this file is reconciled against
 `php artisan migrate:status` at each deploy (CLAUDE.md "Deployment ledger").
 
+**Reconcile status (28 Nov 2026):** **BOTH BOXES AT `46d41a3`** (merge
+of feature/content-files: seven content pages served from `content/*.md`;
+How It Works -> Repair Service at /repair-service, 301 from /how-it-works
+and /members/how-it-works; The Long Game -> Outcomes at /members/outcomes,
+301 from /members/the-long-game; plus `709b541` #87 Contact Us alert /
+admin reply, #89). Deployed by Charlie via Toolkit Deploy, gafol then
+prod (SSH still timing out, checked 28 Nov). Artisan on each:
+`migrate --force` ran exactly one migration,
+`2026_11_28_120000_rename_long_game_link_in_followup_template` (data only,
+DONE); then `config:cache`, `route:clear`, `view:clear`, all clean.
+**53 migrations on each box by count (52 + 1)** — `migrate:status` NOT
+re-run; the migrate output showing only the one expected file is the
+evidence. Page walk-through not reported back. Previous header,
+superseded, left as written:
 **Reconcile status (27 Nov 2026, late):** **BOTH BOXES AT `04d6204`**
 (follow-up emails to members, switch OFF; member Dashboard at /members;
 readable outline buttons). **52 migrations Ran on each, none pending**,
