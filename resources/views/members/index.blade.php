@@ -43,7 +43,7 @@
 <ul class="list-group mb-4">
     <li class="list-group-item">
         <a href="{{ route('members.outcomes') }}">Outcomes</a>
-        <span class="text-body-secondary"> — how members build a record, negotiate, and only deduct as a last resort.</span>
+        <span class="text-body-secondary"> — what to expect through stages of the process</span>
     </li>
     <li class="list-group-item">
         <a href="{{ route('repair-service') }}">Repair Service</a>

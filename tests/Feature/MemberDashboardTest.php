@@ -36,7 +36,7 @@ it('lists Outcomes and Repair Service under Documents, each with an explanation'
         ->assertSeeInOrder([
             'Documents',
             'href="' . route('members.outcomes') . '"',
-            'only deduct as a last resort',
+            'what to expect through stages of the process',
             'href="' . route('repair-service') . '"',
             'first notice to resolution',
         ], false);
