@@ -47,7 +47,7 @@
     </li>
     <li class="list-group-item">
         <a href="{{ route('repair-service') }}">Repair Service</a>
-        <span class="text-body-secondary"> — the process from first notice to resolution.</span>
+        <span class="text-body-secondary"> — the process from first notice to resolution</span>
     </li>
 </ul>
 
