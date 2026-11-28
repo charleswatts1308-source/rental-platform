@@ -28,21 +28,28 @@ function renderContent(): string
     return ContentPage::view('__test__')->render();
 }
 
-it('serves each content page from its text file', function (string $url, string $heading, string $title) {
-    $user = User::factory()->create();
+// Heading and tab title are read from each page's own file, not hard-coded:
+// Charlie edits these words, and the test must follow his file, not pin it.
+it('serves each content page from its text file', function (string $url, string $file) {
+    $source = file_get_contents(base_path("content/{$file}.md"));
+    preg_match('/\A\s*title:[ \t]*(.*?)[ \t]*\R/', $source, $t);
+    preg_match('/^# (.+?)\s*$/m', $source, $h);
 
-    $this->actingAs($user)->get($url)
+    expect($t[1] ?? null)->not->toBeNull();
+    expect($h[1] ?? null)->not->toBeNull();
+
+    $this->actingAs(User::factory()->create())->get($url)
         ->assertOk()
-        ->assertSee("<h1>{$heading}</h1>", false)
-        ->assertSee("<title>{$title} - ", false);
+        ->assertSee('<h1>'.e($h[1]).'</h1>', false)
+        ->assertSee('<title>'.e($t[1]).' - ', false);
 })->with([
-    ['/', 'Welcome to Renters of England &amp; Wales', 'Home'],
-    ['/how-it-works', 'How It Works', 'How It Works'],
-    ['/about', 'About Us', 'About Us'],
-    ['/privacy', 'Privacy Policy', 'Privacy Policy'],
-    ['/cookies', 'Cookie Policy', 'Cookie Policy'],
-    ['/landlords', 'Information for landlords', 'For Landlords'],
-    ['/members/the-long-game', 'The Long Game', 'The Long Game'],
+    ['/', 'home'],
+    ['/how-it-works', 'how-it-works'],
+    ['/about', 'about'],
+    ['/privacy', 'privacy'],
+    ['/cookies', 'cookies'],
+    ['/landlords', 'landlords'],
+    ['/members/the-long-game', 'members/the-long-game'],
 ]);
 
 it('uses the title line for the browser tab and keeps it off the page', function () {
