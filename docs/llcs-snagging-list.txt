@@ -5084,3 +5084,39 @@ Fix:         Skip any member with an engagement_messages row sent today
 
 NOT STARTED. No code written. Charlie: leave it for now (27 Nov).
 --------------------------------------------------------------------
+
+#96
+Page:        Cases — every outbound email to the landlord (repair notice,
+             reminders, formal notices, tenant replies sent on)
+Severity:    major (tenant has no copy of what went out in their name)
+Date:        29 Nov 2026 — Charlie, after the restaurant demo.
+Saw:         The tenant gets no copy of emails sent to their landlord. No
+             cc/bcc anywhere in app/; the letter is only visible on the
+             case page.
+Expected:    Every to-landlord email is ALWAYS copied to the tenant, so
+             they hold the same letter the landlord received.
+Fix:         Send the tenant a separate copy at send time (NOT a cc on the
+             landlord email — keeps the tenant's address off the landlord's
+             copy), carrying the frozen body_raw/subject verbatim. Mail-only:
+             the copy MUST NOT create a case_messages row (escalation
+             counter invariant, CLAUDE.md). Cover every outbound path
+             (first notice, reminders, stage letters, relayed replies).
+             Tests: each outbound path sends exactly one tenant copy with
+             the identical body; case_messages count unchanged by it.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
+
+#97
+Page:        Members page — Dashboard at /members (assumed; confirm with
+             Charlie)
+Severity:    TBC
+Date:        29 Nov 2026 — Charlie, after the restaurant demo.
+Saw:         Charlie: "member page is a fail, needs change". Detail not
+             yet given.
+Expected:    TBC — Charlie to say what failed (purpose, layout, wording,
+             or what a member expects to find there).
+Fix:         TBC once the failure is described.
+
+NOT STARTED. Waiting on Charlie for detail.
+--------------------------------------------------------------------
