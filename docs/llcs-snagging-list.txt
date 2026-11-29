@@ -5120,3 +5120,28 @@ Fix:         TBC once the failure is described.
 
 NOT STARTED. Waiting on Charlie for detail.
 --------------------------------------------------------------------
+
+#100
+Page:        Register (/register) — prod, open to all since 28 Nov 2026
+Severity:    major once registration is open (Mailgun reputation)
+Date:        29 Nov 2026 — Charlie, watching for bots with prod open.
+Saw:         The register form has no captcha and no throttle (login,
+             verify and a couple of others are throttled; register is
+             not). Each bot sign-up makes us send a verification email from
+             mg.renters.rent, often to fake or unwilling addresses —
+             bounces/complaints that can hurt delivery of real landlord
+             letters. Bots cannot raise a case without verifying.
+Expected:    A simple captcha on sign-up that stops scripted registrations
+             without bothering real people much.
+Fix:         Charlie wants SIMPLE. Recommended: Cloudflare Turnstile (free,
+             usually invisible, no puzzle; needs site/secret keys in .env,
+             with no defaults — every env sets them; local/test use the
+             Turnstile test keys). Plus a hidden honeypot field and
+             throttle:5,1 on POST /register as cheap extra layers. Privacy
+             notice line for Turnstile. Tests: missing/failed token -> no
+             user, no email; honeypot filled -> rejected; throttle hits.
+             Decide with Charlie: Turnstile vs a home-made question
+             ("what is 3 + 4?") if he'd rather avoid a third party.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
