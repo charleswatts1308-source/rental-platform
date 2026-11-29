@@ -5120,3 +5120,29 @@ Fix:         TBC once the failure is described.
 
 NOT STARTED. Waiting on Charlie for detail.
 --------------------------------------------------------------------
+
+#98
+Page:        Landlord letters — repair notice and every stage letter
+Severity:    major (letter can be unclear to the landlord)
+Date:        29 Nov 2026 — Charlie.
+Saw:         The letter carries the tenant's own description
+             ({{issue_description}}) but not the repair/problem type the
+             tenant picked. The case stores it (repair_cases.category_key ->
+             RepairCategory), but LetterTemplateRenderer has no placeholder
+             for it. If the tenant's words don't name the problem ("it's
+             started again", "still dripping"), the landlord has no context.
+Expected:    Every landlord letter states the repair type plainly, ahead of
+             the tenant's own words, e.g. "Repair type: Heating / boiler".
+             Probably in the subject line too.
+Fix:         New placeholder {{repair_category}} (category label) in
+             LetterTemplateRenderer + PlaceholderValidator allow-list; add
+             it to the landlord templates (seeder for fresh builds + a data
+             migration that edits stored letter_templates rows only where
+             the original wording is still present — template-editor edits
+             untouched). Letters already sent are frozen (body_raw) and are
+             NOT changed. Decide subject line wording with Charlie.
+             Tests: rendered first notice + each stage letter contain the
+             category label; frozen body of an earlier letter unchanged.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
