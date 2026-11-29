@@ -12,7 +12,7 @@ superseded doc. It is a **router, not a record**: keep it short.
 >   Works -> Repair Service; The Long Game -> Outcomes; #87 Contact Us
 >   admin reply). Ledger up to date.
 > - **PROD REGISTRATION CLOSED AGAIN 29 Nov** (Charlie; reopen after #100
->   captcha). Confirm `config:show app.registration_open_to_all` = false.
+>   captcha). Verified: `config:show app.registration_open_to_all` = false.
 >   History: opened for a demo 28 Nov. Not
 >   go-live: #42 registered address still missing. 29 Nov: Charlie is
 >   LEAVING IT OPEN a few days ON PURPOSE to watch bot sign-ups. Ask

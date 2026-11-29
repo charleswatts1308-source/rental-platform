@@ -11,8 +11,8 @@ demo); #42 registered address still outstanding, so this is NOT go-live.
 **29 Nov: Charlie is LEAVING IT OPEN for a few days on purpose** to see what
 bots do. Do not close it unprompted; ask before reverting.
 **29 Nov, later: Charlie CLOSED it** (`REGISTRATION_OPEN_TO_ALL=false`) over
-the Mailgun-reputation risk until #100 captcha lands. `config:show` output
-not pasted back — confirm it reads false next session.
+the Mailgun-reputation risk until #100 captcha lands. `config:cache` run;
+`config:show app.registration_open_to_all` = **false** (verified, pasted).
 To revert: set it to `false`, `config:cache`, confirm `config:show` = false,
 then record the revert here. Allowlist line left in place.
 
