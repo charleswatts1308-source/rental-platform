@@ -47,11 +47,12 @@ it('shows the flow diagram, both branches and the record line', function () {
         ->assertSee('aria-label="How a repair case runs"', false)
         ->assertSeeInOrder([
             'You tell us', 'We draft the notice', 'We email your landlord',
-            'Does your landlord reply?',
-            'Yes, they reply', 'Repair fixed',
-            'No reply in 14 days', 'We lay out next steps',
-            'Either way, you keep a dated record of everything.',
-        ]);
+            'What does your landlord do?',
+            'Replies and fixes', 'Repair fixed',
+            'Replies, but no fix', 'go quiet after the first reply', 'the next notice is ready',
+            "Doesn't reply", 'No reply in 14 days', 'We lay out next steps',
+            'Whatever happens, you keep a dated record of everything.',
+        ], false);
 });
 
 it('links the header nav to the new address', function () {
