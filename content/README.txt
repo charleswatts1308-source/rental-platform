@@ -37,6 +37,7 @@ DON'T TOUCH
 
 [[about-button]], [[home-buttons]], [[repair-service-button]]
 These lines are where the Sign up / Raise a repair case buttons go.
+[[repair-service-flow]] is the step-by-step diagram on Repair Service.
 Move them if you like; don't change the spelling. A misspelt one stops
 the page loading on dev, so you'll see it straight away.
 
