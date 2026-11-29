@@ -22,7 +22,10 @@ superseded doc. It is a **router, not a record**: keep it short.
 >   Artisan migrate needed). Also carries snags #98, #99.
 > - **New snags:** #96 copy every to-landlord email to the tenant; #97
 >   members Dashboard "a fail" — detail TBC from Charlie; #98 letters omit
->   repair type; #99 admin "view as tenant" in Case Oversight.
+>   repair type; #99 admin "view as tenant" in Case Oversight; #100
+>   simple captcha on sign-up — NEXT SESSION builds it: Cloudflare
+>   Turnstile, Charlie getting the keys (secret key goes straight into each
+>   box`s .env, never into chat).
 > - **Content review offered (29 Nov):** 16 one-liner fixes listed in
 >   chat; none applied. Biggest: homepage says "England & Wales" but the
 >   Act is England only; footer social icons go to generic home pages.
