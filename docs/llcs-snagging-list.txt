@@ -5146,3 +5146,25 @@ Fix:         New placeholder {{repair_category}} (category label) in
 
 NOT STARTED. No code written.
 --------------------------------------------------------------------
+
+#99
+Page:        Admin -> Case Oversight
+Severity:    minor (admin support / checking tool)
+Date:        29 Nov 2026 — Charlie.
+Saw:         Case Oversight shows cases in its own admin layout. There is
+             no way for the admin to see a case exactly as the tenant sees
+             it on their case page.
+Expected:    From Case Oversight, a "View as tenant" option that shows the
+             tenant's own case page for that case — same layout, wording
+             and buttons the tenant gets.
+Fix:         Read-only render of the tenant case view for admin (no
+             logging in as the tenant, no impersonation session). All
+             tenant action buttons/forms disabled or hidden, with a clear
+             "Viewing as tenant — read only" banner. Admin route behind
+             auth+verified+admin. Must not write anything (no read
+             receipts, no page-view rows attributed to the tenant).
+             Tests: admin sees the tenant view for any case; non-admin
+             gets 403; no POST forms rendered live; nothing written.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
