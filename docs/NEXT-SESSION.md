@@ -12,8 +12,9 @@ superseded doc. It is a **router, not a record**: keep it short.
 >   Works -> Repair Service; The Long Game -> Outcomes; #87 Contact Us
 >   admin reply). Ledger up to date.
 > - **PROD REGISTRATION IS OPEN — TEMPORARY** (demo, 28 Nov). Not
->   go-live: #42 registered address still missing. First thing: ask
->   Charlie whether he has set it back to `false` + `config:cache`;
+>   go-live: #42 registered address still missing. 29 Nov: Charlie is
+>   LEAVING IT OPEN a few days ON PURPOSE to watch bot sign-ups. Ask
+>   Charlie what he saw before any revert (`false` + `config:cache`);
 >   record the revert in the ledger.
 > - **Branch `feature/repair-service-flow`** (pushed, NOT merged, NOT
 >   deployed): Repair Service flow diagram, `[[repair-service-flow]]`,

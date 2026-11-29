@@ -8,6 +8,8 @@ table is the source of truth; this file is reconciled against
 `REGISTRATION_OPEN_TO_ALL=true` in prod `.env` + `config:cache`;
 `config:show app.registration_open_to_all` = true. For a few hours only (a
 demo); #42 registered address still outstanding, so this is NOT go-live.
+**29 Nov: Charlie is LEAVING IT OPEN for a few days on purpose** to see what
+bots do. Do not close it unprompted; ask before reverting.
 To revert: set it to `false`, `config:cache`, confirm `config:show` = false,
 then record the revert here. Allowlist line left in place.
 
