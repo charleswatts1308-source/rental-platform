@@ -5,8 +5,26 @@ The `docs/` folder has many files and many are stale — this index says
 which to trust and which to ignore, so you don't re-derive state from a
 superseded doc. It is a **router, not a record**: keep it short.
 
-**Last updated:** 2026-11-27 (follow-up emails + member Dashboard deployed
-to both boxes).
+**Last updated:** 2026-11-29.
+
+> **STATE AT 29 NOV 2026 (read first; supersedes older "next" lines below):**
+> - **Both boxes at `46d41a3`** (content pages from `content/*.md`; How It
+>   Works -> Repair Service; The Long Game -> Outcomes; #87 Contact Us
+>   admin reply). Ledger up to date.
+> - **PROD REGISTRATION IS OPEN — TEMPORARY** (demo, 28 Nov). Not
+>   go-live: #42 registered address still missing. First thing: ask
+>   Charlie whether he has set it back to `false` + `config:cache`;
+>   record the revert in the ledger.
+> - **Branch `feature/repair-service-flow`** (pushed, NOT merged, NOT
+>   deployed): Repair Service flow diagram, `[[repair-service-flow]]`,
+>   three outcomes; Charlie loves it. Merge + Toolkit Deploy on ask (no
+>   Artisan migrate needed). Also carries snags #98, #99.
+> - **New snags:** #96 copy every to-landlord email to the tenant; #97
+>   members Dashboard "a fail" — detail TBC from Charlie; #98 letters omit
+>   repair type; #99 admin "view as tenant" in Case Oversight.
+> - **Content review offered (29 Nov):** 16 one-liner fixes listed in
+>   chat; none applied. Biggest: homepage says "England & Wales" but the
+>   Act is England only; footer social icons go to generic home pages.
 
 > **Pruned 15 Sep 2026.** This file had grown to 542 lines of discharged
 > history — the #24/#49/#59 build, the 23 Aug capture run, the #25
