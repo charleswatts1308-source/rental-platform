@@ -54,5 +54,10 @@
              postcodes.io. The tests that exercise the lookup turn it on
              explicitly, with the HTTP layer stubbed. -->
         <env name="POSTCODE_LOOKUP_ENABLED" value="false"/>
+        <!-- #100: Cloudflare's published always-pass TEST keys. The verify
+             call itself is stubbed with Http::fake in every test that
+             registers, so no test reaches Cloudflare. -->
+        <env name="TURNSTILE_SITE_KEY" value="1x00000000000000000000AA"/>
+        <env name="TURNSTILE_SECRET_KEY" value="1x0000000000000000000000000000000AA"/>
     </php>
 </phpunit>

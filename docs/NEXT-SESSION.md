@@ -5,7 +5,13 @@ The `docs/` folder has many files and many are stale — this index says
 which to trust and which to ignore, so you don't re-derive state from a
 superseded doc. It is a **router, not a record**: keep it short.
 
-**Last updated:** 2026-11-29.
+**Last updated:** 2026-11-30.
+
+> **30 NOV 2026: #100 CAPTCHA BUILT** on branch `feature/turnstile-captcha`
+> (not merged, not deployed; suite 998 green). Next: Charlie walks it
+> locally (test keys, always pass), then creates the Cloudflare widget;
+> keys into BOTH boxes' .env + `config:cache` BEFORE merge/deploy (fails
+> closed without them). Then prod registration can reopen. See snag #100.
 
 > **STATE AT 29 NOV 2026 (read first; supersedes older "next" lines below):**
 > - **Both boxes at `46d41a3`** (content pages from `content/*.md`; How It

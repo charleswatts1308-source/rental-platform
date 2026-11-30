@@ -61,6 +61,20 @@
                         @enderror
                     </div>
 
+                    <!-- #100 honeypot: hidden from people, filled by bots -->
+                    <div style="position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+                        <label for="website">Leave this empty</label>
+                        <input id="website" type="text" name="website" value="" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- #100 Cloudflare Turnstile -->
+                    <div class="mb-3">
+                        <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}"></div>
+                        @error('captcha')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="d-flex justify-content-between align-items-center mt-4">
                         <a href="{{ route('login') }}" class="text-decoration-none">
                             Already registered?
@@ -74,4 +88,8 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 @endsection

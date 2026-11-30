@@ -57,6 +57,9 @@ We do not sell personal information, and we do not use it for advertising.
   sends; the tenant receives the replies the landlord or agent sends.
 - **Mailgun**, which delivers and receives our email, using its European data centre.
 - **Our web hosting provider**, which stores the website and its data in the UK.
+- **Cloudflare Turnstile**, which checks that the sign-up form is being used by a person and not
+  an automated program. It sees your IP address and details of your browser when you load the
+  sign-up page. Cloudflare may process this outside the UK.
 - **Google Fonts and jsDelivr**, which supply the site's fonts and styling. When a page loads,
   your browser fetches these from their servers, which see your IP address. Google may process this outside
   the UK.
