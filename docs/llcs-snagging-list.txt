@@ -5143,5 +5143,12 @@ Fix:         Charlie wants SIMPLE. Recommended: Cloudflare Turnstile (free,
              Decide with Charlie: Turnstile vs a home-made question
              ("what is 3 + 4?") if he'd rather avoid a third party.
 
-NOT STARTED. No code written.
+BUILT 30 Nov 2026 on branch feature/turnstile-captcha (NOT merged, NOT
+deployed). Charlie chose Turnstile + honeypot + throttle:5,1; fails CLOSED
+(no keys / Cloudflare down / bad token -> refused, no user, no email).
+Privacy section 5 gains a Cloudflare Turnstile line. Suite 998 green (10 new
+in RegistrationCaptchaTest). Local .env has the always-pass test keys.
+DEPLOY ORDER: real TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY into each box's
+.env + config:cache BEFORE the code lands, or sign-up refuses everyone.
+One Cloudflare widget (Managed) covering renters.rent + gafol.rent.
 --------------------------------------------------------------------

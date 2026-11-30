@@ -4,11 +4,21 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // #100: these tests are about the allowlist gate, not the captcha;
+        // Turnstile passes. The captcha paths live in RegistrationCaptchaTest.
+        Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+    }
 
     public function test_registration_screen_can_be_rendered(): void
     {
@@ -27,6 +37,7 @@ class RegistrationTest extends TestCase
             'email' => 'test@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'cf-turnstile-response' => 'test-token',
         ]);
 
         $this->assertAuthenticated();
@@ -47,6 +58,7 @@ class RegistrationTest extends TestCase
             'email' => 'stranger@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'cf-turnstile-response' => 'test-token',
         ]);
 
         $this->assertAuthenticated();
@@ -65,6 +77,7 @@ class RegistrationTest extends TestCase
             'email' => 'stranger@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'cf-turnstile-response' => 'test-token',
         ]);
 
         $response->assertSessionHasErrors('email');
@@ -85,6 +98,7 @@ class RegistrationTest extends TestCase
             'email' => 'invited@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'cf-turnstile-response' => 'test-token',
         ]);
 
         $this->assertAuthenticated();
@@ -108,6 +122,7 @@ class RegistrationTest extends TestCase
             'email' => '  Invited@Example.COM  ',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'cf-turnstile-response' => 'test-token',
         ]);
 
         $response->assertSessionHasNoErrors();
@@ -135,6 +150,7 @@ class RegistrationTest extends TestCase
             'email' => 'nobody@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'cf-turnstile-response' => 'test-token',
         ]);
 
         $response->assertSessionHasErrors('email');

@@ -4,6 +4,7 @@ use App\Mail\Notifications\WelcomeRegistered;
 use App\Models\LetterTemplate;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 
@@ -92,12 +93,14 @@ test('the welcome email carries no case header block', function () {
 
 test('registering alone sends no welcome email', function () {
     config(['app.registration_open_to_all' => true]);
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]); // #100
 
     $this->post('/register', [
         'name' => 'New Person',
         'email' => 'new.person@example.com',
         'password' => 'password-123456',
         'password_confirmation' => 'password-123456',
+        'cf-turnstile-response' => 'test-token',
     ]);
 
     // Guard against a vacuous pass: registration must actually have happened.

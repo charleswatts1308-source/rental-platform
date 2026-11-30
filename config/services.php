@@ -71,4 +71,25 @@ return [
         'connect_timeout' => env('POSTCODE_LOOKUP_CONNECT_TIMEOUT', 2),
         'cache_days' => env('POSTCODE_LOOKUP_CACHE_DAYS', 30),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Cloudflare Turnstile — sign-up captcha (#100)
+    |--------------------------------------------------------------------------
+    |
+    | NO DEFAULTS, deliberately. Every environment sets both keys in .env.
+    | Missing keys FAIL CLOSED: the register form refuses every sign-up
+    | rather than waving bots through. Local dev and the test suite use
+    | Cloudflare's published always-pass test keys:
+    |   site   1x00000000000000000000AA
+    |   secret 1x0000000000000000000000000000000AA
+    |
+    */
+
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+        'verify_url' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+        'timeout' => 5,
+    ],
 ];
