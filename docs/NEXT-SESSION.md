@@ -12,6 +12,9 @@ superseded doc. It is a **router, not a record**: keep it short.
 > **PROD REGISTRATION REOPENED 30 Nov** (open to all). #42 registered
 > address still outstanding for formal go-live. The 29 Nov "closed" notes
 > below are superseded. Ledger has it.
+> **Snags reconciled 30 Nov:** the OPEN SNAGS INDEX at the top of
+> `docs/llcs-snagging-list.txt` is the current open list (29). Keep it
+> current when a snag opens or closes.
 
 > **STATE AT 29 NOV 2026 (read first; supersedes older "next" lines below):**
 > - **Both boxes at `46d41a3`** (content pages from `content/*.md`; How It
