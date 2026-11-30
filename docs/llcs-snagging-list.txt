@@ -36,6 +36,76 @@ the delivery-failure notice, so it is user-facing.
 Full record of the 12 Sep pass, including what was ruled and what is
 still open: docs/llcs-decisions-2026-09-12.txt
 
+--------------------------------------------------------------------
+OPEN SNAGS INDEX — reconciled 30 Nov 2026 (keep current when a snag
+opens or closes; the entries below remain the record)
+--------------------------------------------------------------------
+Waiting on Charlie:
+#42   For Landlords and Privacy pages name no trader and give no
+      address for service — needs the registered address   [waiting on Charlie]
+#97   Members Dashboard "a fail" — what failed not yet described
+                                                           [waiting on Charlie]
+#63   Letters are signed with the account name exactly as typed at
+      sign-up (e.g. "charles watts1308")                   [waiting on Charlie]
+#62   Final-notice letter lacks the "questions about the service go
+      here" footer line that letter 1 has                  [waiting on Charlie]
+#77   Cases link shows to unverified users and bounces them; no
+      current-page highlight in the nav                    [waiting on Charlie]
+#80   Nothing screens or rate-limits what tenants send to landlords
+      (shape agreed; review details undecided)             [waiting on Charlie]
+
+Visible to members/landlords:
+#96   Tenant gets no copy of the letters sent to their landlord  [ready]
+#101  Contact Us needs an account, so landlords and visitors
+      cannot reach us                                      [ready]
+#25   After a bounced letter the tenant has no easy way to re-raise
+      the case at the right address (release 2)            [ready]
+#86   Case page lists correspondence oldest first, reply box at the
+      bottom                                               [ready]
+#82   Stray "Register a property" button on the Cases page header
+                                                           [ready]
+#84   Leftover blue on case pages (letter header strips, status
+      badge)                                               [ready]
+#85   Buttons in our emails are different sizes (verify too big,
+      welcome too small)                                   [ready]
+#29   Login page shows a yellow "Members Only" warning on redirects
+                                                           [ready]
+#60   No confirmation email when a case is raised (#96 would cover
+      it)                                                  [parked]
+#87   Follow-up replies to Contact Us go from Charlie's private
+      mailbox and are not recorded                         [parked]
+
+Email/domain:
+#33   Apex SPF still lets Mailgun send as renters.rent — check Plesk
+      for apex mailboxes, then tighten                     [waiting on Charlie]
+#95   A member can get two follow-up emails in a day if the sweep
+      runs twice                                           [parked]
+#35   Local dev mail sends as an outlook.com address       [ready]
+
+Admin/stats:
+#93   Page-view times can be silently rewritten (prod and gafol
+      database column trap)                                [ready]
+#94   /offline background fetch counted as a page view     [ready]
+#102  No simple off switch for the sign-up captcha         [ready]
+
+Behind the scenes:
+#18   Three more tables carry the same timestamp-rewrite trap as #93
+                                                           [ready]
+#17   dev:reset crashes if a table it clears does not exist yet
+                                                           [ready]
+#26   Some view tests can keep passing after the wording they check
+      is gone                                              [ready]
+#28   Test email not pre-filled on non-prod login/register [ready]
+#12   Demo case descriptions do not match their repair categories
+                                                           [ready]
+#13   dev:age-clock shows the wrong thresholds for tenant-side cases
+                                                           [ready]
+
+Built on branch, not merged (feature/repair-service-flow; no entries
+here yet): #98 letters omit the repair type; #99 admin "view as
+tenant" in Case Oversight.
+--------------------------------------------------------------------
+
 
 #
 Page:
@@ -105,6 +175,7 @@ Status:      open — RULED 12 Sep 2026. The panel currently titled
              carries role ENUM('landlord','agent'). So the dynamic
              title is buildable today with no schema change.
 Notes:
+RECONCILED 30 Nov 2026: CLOSED — the "open — RULED 12 Sep" Status is the older of the two; the SHIPPED 15 Sep Status above it supersedes it (12646e7, deployed both boxes).
 --------------------------------------------------------------------
 #3
 Page:        Email - stage 1 initial notice (all stages, any demo case)
@@ -299,6 +370,7 @@ Notes:       Confirmed 2026-06-07 gafol live-fire: yesterday's three
              COUNT to 12 against an actual 6 cases swept once.
 Fix:         Add 'silence_shadow_log' to DevReset::TABLES (constant
              at top of the class). One-liner, no migration.
+RECONCILED 30 Nov 2026: CLOSED — silence_shadow_log is in DevReset::TABLES, added in 45b4376 (Phase 3, on main and deployed).
 --------------------------------------------------------------------
 #10
 Page:        silence:sweep summary line (SilenceSweep.php:117-137).
@@ -320,6 +392,7 @@ Fix:         Track the row IDs written this invocation (collect from
              tally from those, instead of a swept_at re-query. Or
              switch swept_at to the real wall-clock even on pretend
              runs and keep pretend_today as the only horizon column.
+RECONCILED 30 Nov 2026: CLOSED — SilenceSweep now tallies from the rows written this run ("Snag #10 fix" comment), added in 45b4376 (Phase 3, on main and deployed).
 --------------------------------------------------------------------
 #11
 Page:        Stage 2+ escalation letters (click path + sweep path).
@@ -499,6 +572,7 @@ Fix:         Per table, switch the offending column to dateTime() (never
              receives the implicit clause) or give it an explicit default;
              since these are pre-flip, a migrate:fresh re-applies the
              amended migration on gafol (same path as the Q1 fix).
+RECONCILED 30 Nov 2026: OPEN — all four columns still plain timestamp() in their create migrations; page_views.view_date_time confirmed trapped on gafol AND prod and is now tracked separately as #93.
 --------------------------------------------------------------------
 #19
 Page:        Tenant reply UI (cases.reply) — outbound tenant message.
@@ -1006,6 +1080,7 @@ Fix:         LIMIT (state this in any tenant-facing wording) — bounce
              LIST HYGIENE: #8 describes the same blind spot from the
              pre-cutover angle and predates this entry. Consider closing
              #8 as superseded by #25 — not actioned, flagged for a call.
+RECONCILED 30 Nov 2026: OPEN — Release 1 live and proven; Release 2 (the D17.3 tenant-taken copy, so a tenant can re-raise a bounced case at the right address) is still not built.
 --------------------------------------------------------------------
 #26
 [SECTION 2 — DEV-FACING ONLY]
@@ -1228,6 +1303,7 @@ Fix:         Soften it: drop "Members Only", switch alert-warning -> a
              neutral alert-info/light, and reword to something like "Please
              sign in to continue." Optionally suppress it entirely on the
              verify path once #27 lands. Copy-only + class change; no logic.
+RECONCILED 30 Nov 2026: OPEN — #27 shipped, but the yellow "Members Only" warning still shows on every other redirect to login (auth/login.blade.php).
 --------------------------------------------------------------------
 #30
 Page:        Contact Us (contact.create/store) + admin reply
@@ -1276,6 +1352,7 @@ Fix:         Minimum: add a monitored Reply-To (or a "please reply via the
              inbound contact mail (mirror the MailgunInboundController /
              verify.mailgun.signature pattern), thread replies onto
              contact_messages, and drop the single-reply admin guard.
+RECONCILED 30 Nov 2026: CLOSED — silent failure fixed both ways (dfe26bb, 20 Sep; alert + admin reply from info@ in 709b541, deployed at 46d41a3). The orphan "NOT STARTED" under "#30 — NEXT STEP AGREED 18 Oct" (read-only admin screen) was cancelled by #87's 18 Oct decision; the remaining gap (follow-ups unrecorded, one reply per message) is carried by #87.
 --------------------------------------------------------------------
 #31
 [SECTION 2 — DEV-FACING ONLY]
@@ -1309,6 +1386,7 @@ Fix:         Change both occurrences to mg.renters.rent. Consider also
              whether the CaseNotice guard should validate the domain
              resolves rather than merely being non-blank — separate call,
              don't fold it into the doc fix.
+RECONCILED 30 Nov 2026: CLOSED — deploy-checklist corrected 18 Oct (see "#31 + #34 — DONE 18 Oct 2026" below).
 --------------------------------------------------------------------
 #32
 Page:        app/Mail/ContactReply.php:19 — hardcoded apex sender.
@@ -1381,6 +1459,7 @@ Fix:         Add contact_from_address to the services.mailgun block with
              the apex on the strength of it.
              Severity confirmed COSMETIC, not a delivery risk: this path
              is about trust and appearance, not whether mail arrives.
+RECONCILED 30 Nov 2026: CLOSED — ContactReply sends from ServiceAddress::contact() on the inbound domain (dfe26bb, #30's 20 Sep fix); see "#32 + #33 — STATUS CHECK 18 Oct 2026" below.
 --------------------------------------------------------------------
 #33
 Page:        DNS — the apex SPF record published 2026-08-01 is a temporary
@@ -1408,6 +1487,7 @@ Fix:         After #32: change the apex TXT to v=spf1 -all, and decide on
              null MX. Record the change in the DNS file alongside the 01 Aug
              entry, with the reasoning, so the next reader sees why the
              record moved twice.
+RECONCILED 30 Nov 2026: OPEN — no longer blocked (#32 done; the app sends nothing as the apex). Outstanding: check Plesk for any mailbox or forwarder used at @renters.rent, then change the apex SPF to -all and decide on null MX.
 --------------------------------------------------------------------
 #34
 [SECTION 2 — DEV-FACING ONLY]
@@ -1437,6 +1517,7 @@ Fix:         Rewrite the CLAUDE.md Mail bullet to state the actual design:
              per-environment routing table (prod/preprod Mailgun
              mg.renters.rent, staging sandbox outbound-only, local Mailpit)
              — that part is accurate.
+RECONCILED 30 Nov 2026: CLOSED — CLAUDE.md Mail bullet rewritten 18 Oct (see "#31 + #34 — DONE 18 Oct 2026" below).
 --------------------------------------------------------------------
 #35
 Page:        Local .env — MAIL_FROM_ADDRESS is a third-party domain.
@@ -1568,6 +1649,7 @@ Fix:         Stop carrying this in the URL. Flash it to the session
              and leaves nothing in the address bar. Add a test asserting
              the banner shows after a real verify redirect — there is
              currently none, which is why this shipped.
+RECONCILED 30 Nov 2026: CLOSED — VerifyEmailController now flashes the welcome message instead of ?verified=1 (cf019aa, #27/#65); the dashboard itself was later removed (#77).
 --------------------------------------------------------------------
 #38
 Page:        Property city is stored and rendered exactly as typed —
@@ -1856,6 +1938,7 @@ Fix:        Before public launch: decide and buy a service address, set the
              Consider whether the same address belongs in the site footer
              and privacy notice, which have the same disclosure exposure.
              Add to pre-flip-checklist.md so launch cannot pass without it.
+RECONCILED 30 Nov 2026: OPEN — still no trader name or address for service on /landlords or Privacy; Charlie is getting a registered address (14 Nov). Prod registration has been open to all since 30 Nov, so this is the one remaining formal go-live item.
 --------------------------------------------------------------------
 #43
 Page:        Create-case form, photo input (cases/create.blade.php:118) —
@@ -1888,6 +1971,7 @@ Fix:         Accumulate selections client-side in a DataTransfer and render
              create form. Enhancement only — the server stays authoritative.
              See the design note; the app already runs JS
              (layouts/app.blade.php:17-27, :310, @yield('scripts') at :311).
+RECONCILED 30 Nov 2026: CLOSED — selections accumulate in a DataTransfer with a named file list (partials/photo-picker.blade.php), shipped with the attachment policy (d593ce0, Release 1); sequential selection walked by Charlie 15 Sep (see #54).
 --------------------------------------------------------------------
 #44
 Page:        Create-case form — the "your photo is saved" cue persists from
@@ -1966,6 +2050,7 @@ Notes:       Two consequences, both bad. CaseNotice::attachments() calls
 Fix:         Applied — skip the entry when the source file is gone, and
              Log::warning it. A letter quietly losing its attachment must
              not pass unrecorded.
+RECONCILED 30 Nov 2026: CLOSED — feature/attachment-policy merged to main (d593ce0) and shipped in Release 1.
 --------------------------------------------------------------------
 #46
 Page:        CaseController::store — the Edit round-trip SILENTLY DROPPED
@@ -2011,6 +2096,7 @@ Fix:         Applied — resolveStagedPhotos() replaces the unconditional
              The form now lists staged files by name and size instead of
              the count cue, and the test asserts the FILENAME — a stronger
              claim than the cue it replaced.
+RECONCILED 30 Nov 2026: CLOSED — feature/attachment-policy merged to main (d593ce0) and shipped in Release 1.
 --------------------------------------------------------------------
 #47
 Page:        Case status handling is OPT-OUT everywhere — a new
@@ -2195,6 +2281,7 @@ Fix:         Point both public pages at a mailbox that actually receives
              so failures are clean) alongside #33's SPF tightening.
              Consider whether the privacy notice should also carry a
              postal address — ties to #42's service-address decision.
+RECONCILED 30 Nov 2026: CLOSED — both faces done: compliance contact moved to privacy@mg.renters.rent (58584f8, 19 Sep); prod admin login moved to a plus-addressed private Gmail and reset proven (ledger, environment-state.md 13 Nov entry).
 --------------------------------------------------------------------
 #49
 Page:        CaseController::resolveLandlordContact / preview / send —
@@ -2630,6 +2717,7 @@ Fix:         Two things, cheap.
              ACCEPTED 22 Aug (Charlie): "OK so far as it goes and
              restricted to setting =1". Ceiling 1 is now the released
              capability by decision, not by default.
+RECONCILED 30 Nov 2026: CLOSED — the Status opens "open" but closes "CLOSED 15 Sep 2026" on judgement (704612a); nothing outstanding.
 --------------------------------------------------------------------
 #55
 Page:        /landlords — the published ICO registration reference
@@ -3022,6 +3110,7 @@ Fix:         HARD CONSTRAINT if built: mail-only. It MUST NOT create a
              tenant email arrivals). The second is cheaper and leaks less
              into an inbox; the first is the one that has evidential
              value on its own.
+RECONCILED 30 Nov 2026: OPEN — still parked, undecided (no tenant mailable at case creation). Note: #96 (copy every to-landlord letter to the tenant) would cover this, letter 1 included.
 --------------------------------------------------------------------
 #61
 Page:        Outbound landlord letters — the footer. Raised 2026-09-12
@@ -3161,6 +3250,7 @@ Fix:         Per the 19 Sep ruling: the cheap end, minus the link. A
              the sentence. Then watch what actually arrives in the case
              threads; that traffic is the evidence for whether the
              wording worked.
+RECONCILED 30 Nov 2026: OPEN (narrowed) — letter 1 wording live on prod since 5 Oct (9f6855e + admin editor). Outstanding: Charlie's call on adding the sentence to the final-notice footer; gafol's templates deliberately not synced.
 --------------------------------------------------------------------
 #63
 Page:        Outbound letters and tenant emails — the tenant's name is
@@ -3985,6 +4075,7 @@ Fix:         The two routes move OUT of the `guest` group, and
              A's session. Three tests: a signed-in visitor reaches the
              form, reaching it ends their session, and a signed-in
              visitor can complete a reset for another account.
+RECONCILED 30 Nov 2026: CLOSED — all three halves (22287c2, 7f2c18d, 29450ed) merged and deployed to both boxes at 29450ed (ledger 523e423).
 --------------------------------------------------------------------
 #30 — CHEAP FIX SHIPPED 20 Sep 2026 (the entry above remains the
 record of the August decision, which this DEPARTS FROM deliberately).
@@ -4091,6 +4182,7 @@ Notes:       Worth keeping for the general point rather than the two
              — only the human was.
 Fix:         Two label strings in the Blade view. Both still wrapped in
              __() so they stay translatable.
+RECONCILED 30 Nov 2026: CLOSED — a0ad1ca, deployed to both boxes with 29450ed (ledger 523e423).
 --------------------------------------------------------------------
 #75 — THIRD HALF, 20 Sep 2026. Charlie again: "am i right that a user
 cannot actually nav to the forgotten password page without knowing the
@@ -4228,6 +4320,7 @@ block has never rendered — nothing has ever supplied $breadcrumbs — and
 Charlie confirmed breadcrumbs were considered and ruled against. Kept
 rather than deleted, because the site may deepen, and commented in
 place so it reads as dormant-by-decision rather than broken.
+RECONCILED 30 Nov 2026: OPEN — main restructure live; still outstanding: the Cases nav link shows to signed-in but unverified users and bounces them (needs a ruling: hide or explain), and no current-page highlight in the nav. Also noted under #79: the 200px logo is not shrunk on phones.
 --------------------------------------------------------------------
 #78
 Page:        Footer, site-wide
@@ -4250,6 +4343,7 @@ Fix:         One line in layouts/app.blade.php — the literal 2025
              replaced with the current year at render time.
 Ships:       With LOT 2 (feature/property-details). It is a view-only
              change and rode along rather than earning its own release.
+RECONCILED 30 Nov 2026: CLOSED — LOT 2 merged to main (337edf0) and deployed.
 --------------------------------------------------------------------
 #79
 Page:        Main nav bar, site-wide
@@ -4342,6 +4436,7 @@ NOT DONE, and the obvious next move if the header is ever revisited: the
 200px logo. It is over half the width of a 375px phone for something the
 reader already knows. Shrinking it below 576px would buy back the space
 cheaply.
+RECONCILED 30 Nov 2026: CLOSED — two-row header with no hamburger (26e94bc) merged in 337edf0 and deployed. The logo-width idea is an optional follow-on, carried under #77.
 --------------------------------------------------------------------
 
 
@@ -4488,6 +4583,7 @@ not on registration; skips silently when the row is inactive; writes no
 case_messages row.
 
 NOT STARTED. No code written.
+RECONCILED 30 Nov 2026: CLOSED — built and merged 18 Oct (1d141b2, merge 98473a0; button 9fbaab5), deployed with later main (both boxes at 184e25b).
 --------------------------------------------------------------------
 
 
@@ -4641,6 +4737,7 @@ FIX WRITTEN, NOT DEPLOYED — commit fde663c on main, unpushed. Written
 without Charlie's go-ahead (he had asked a question, not for a fix);
 he chose to keep it rather than revert. Not seen in a browser yet —
 check on the next deploy. Goes out with the next batch (with #82).
+RECONCILED 30 Nov 2026: CLOSED — fde663c is on main and deployed (both boxes at 184e25b).
 --------------------------------------------------------------------
 
 
@@ -4786,6 +4883,7 @@ Fix:         Recommend (b). TEST PLAN — on live, per CLAUDE.md mail rules (the
              forwarder to Charlie. Record the result in the ledger.
 
 NOT STARTED. Nothing configured. Decision on (a) vs (b) is Charlie's.
+RECONCILED 30 Nov 2026: OPEN (parked) — first reply now goes from info@ via the admin screen (709b541, deployed at 46d41a3). Accepted by Charlie 28 Nov as "weak but live with it": follow-ups still land only in the private mailbox, are answered from there, and are not recorded. Eventual fix is the platform inbox phase; stopgap Gmail not set up.
 --------------------------------------------------------------------
 
 
@@ -4896,6 +4994,7 @@ Fix:         Reword the staff box to be harmless if quoted (or drop it —
 FIXED 28 Nov 2026 (branch feature/contact-alert-admin-reply, not
 merged): staff box removed. The alert is no longer replied to, so it is
 never quoted to a customer; test asserts the old wording is gone.
+RECONCILED 30 Nov 2026: CLOSED — merged in 709b541 and deployed (both boxes at 46d41a3, ledger e3917cc).
 --------------------------------------------------------------------
 
 
@@ -4914,6 +5013,7 @@ FIXED 28 Nov 2026 (branch feature/contact-alert-admin-reply, not
 merged). Cause: contact_messages has no Eloquent timestamps; created_at
 is a DB default, and the alert was built from the in-memory model from
 create(), which never had it. notify() now refresh()es first. Test added.
+RECONCILED 30 Nov 2026: CLOSED — merged in 709b541 and deployed (both boxes at 46d41a3, ledger e3917cc).
 --------------------------------------------------------------------
 
 #90
@@ -4962,6 +5062,7 @@ Fix:         Move the route out of the "members" group to /how-it-works,
              one redirects.
 
 NOT STARTED. No code written.
+RECONCILED 30 Nov 2026: CLOSED — done on go-live-prep (8209578) and deployed with 3e8bbd3 (26 Nov); the page has since moved again to /repair-service, and both /how-it-works and /members/how-it-works permanent-redirect there (routes/web.php).
 --------------------------------------------------------------------
 
 #92
@@ -5009,6 +5110,7 @@ NOT STARTED. No code written.
              Dev MariaDB: tracking WAS on there (1183 rows); migrate/
              SHOW CREATE/rollback done, cookie data and query strings on
              dev are gone (one-way, by design). gafol still unchecked.
+RECONCILED 30 Nov 2026: CLOSED — merged and deployed to both boxes at ccaca88 on 13 Nov (cookies column dropped on prod, ledger); TRACK_PAGE_VIEWS turned on in prod afterwards.
 --------------------------------------------------------------------
 
 #93
