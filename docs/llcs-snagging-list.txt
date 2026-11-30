@@ -5151,4 +5151,46 @@ in RegistrationCaptchaTest). Local .env has the always-pass test keys.
 DEPLOY ORDER: real TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY into each box's
 .env + config:cache BEFORE the code lands, or sign-up refuses everyone.
 One Cloudflare widget (Managed) covering renters.rent + gafol.rent.
+
+DONE 30 Nov 2026. Merged + deployed to BOTH boxes (184e25b); keys in both
+.env files; site key verified by config:show on both; full register +
+verify on prod passed. Prod registration reopened the same day.
+--------------------------------------------------------------------
+
+#101
+Page:        Contact Us (/contact)
+Severity:    minor (enhancement)
+Date:        30 Nov 2026 — Charlie, after #100 went live.
+Saw:         Contact Us needs login + verified email, so a landlord or
+             agent who received one of our letters, or a would-be member,
+             cannot reach us without making an account.
+Expected:    Contact Us open to anyone, with the #100 captcha in front of
+             it for logged-out visitors.
+Fix:         Move /contact out of the auth+verified group. Guests type
+             name + email; members' come from their account as now.
+             Turnstile + honeypot + throttle for guests only (members
+             already passed it at sign-up). Admin reply (#87) unchanged —
+             nothing is auto-emailed to a typed address. Privacy notice
+             line for guest contact messages. Helps #42 (a way for anyone
+             to contact the controller). Reuse App\Services\Turnstile.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
+
+#102
+Page:        Register (/register), and Contact Us if #101 is done
+Severity:    minor (operability)
+Date:        30 Nov 2026 — Charlie asked "is the captcha easy to disable?"
+Saw:         No off switch. Removing the keys does NOT disable it — #100
+             fails closed, so sign-up then refuses everyone. Turning it
+             off today needs a code change + redeploy.
+Expected:    An .env switch, like REGISTRATION_OPEN_TO_ALL: edit one line,
+             config:cache, done.
+Fix:         TURNSTILE_ENABLED (default true, so a missing line keeps the
+             protection on). false -> widget hidden, server check skipped;
+             honeypot + throttle stay on. Keys still required when true.
+             Tests: off -> registers with no token and no Cloudflare call;
+             on -> unchanged. Worth doing alongside #101.
+
+NOT STARTED. No code written.
 --------------------------------------------------------------------
