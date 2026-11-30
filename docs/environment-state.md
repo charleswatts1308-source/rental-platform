@@ -16,6 +16,16 @@ the Mailgun-reputation risk until #100 captcha lands. `config:cache` run;
 To revert: set it to `false`, `config:cache`, confirm `config:show` = false,
 then record the revert here. Allowlist line left in place.
 
+**Reconcile status (30 Nov 2026):** **BOTH BOXES AT `184e25b`** (merge of
+feature/turnstile-captcha, #100: Cloudflare Turnstile on /register +
+honeypot + throttle:5,1, fails closed; privacy line). No migrations.
+Charlie added `TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY` to BOTH `.env`
+files via Plesk File Manager BEFORE deploy (one Cloudflare widget, Managed,
+hostnames renters.rent + gafol.rent, pre-clearance No). Deployed via
+Toolkit, `config:cache`; `config:show services.turnstile.site_key` =
+`0x4AAAAAAGaOYLzAPxCTxE3t` on BOTH (pasted). gafol: widget shows "Success!"
+tick on /register (screenshot). Prod registration still CLOSED.
+
 **Reconcile status (28 Nov 2026):** **BOTH BOXES AT `46d41a3`** (merge
 of feature/content-files: seven content pages served from `content/*.md`;
 How It Works -> Repair Service at /repair-service, 301 from /how-it-works
