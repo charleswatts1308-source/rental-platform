@@ -25,6 +25,11 @@ hostnames renters.rent + gafol.rent, pre-clearance No). Deployed via
 Toolkit, `config:cache`; `config:show services.turnstile.site_key` =
 `0x4AAAAAAGaOYLzAPxCTxE3t` on BOTH (pasted). gafol: widget shows "Success!"
 tick on /register (screenshot). Prod registration still CLOSED.
+**30 Nov, later: PROD REGISTRATION REOPENED** by Charlie
+(`REGISTRATION_OPEN_TO_ALL=true` + `config:cache`), then a full
+register + email verification on prod: "all good" — Turnstile proven
+end to end with the real secret key. Still NOT formal go-live: #42
+registered address outstanding. Allowlist line left in place.
 
 **Reconcile status (28 Nov 2026):** **BOTH BOXES AT `46d41a3`** (merge
 of feature/content-files: seven content pages served from `content/*.md`;

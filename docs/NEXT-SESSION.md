@@ -7,11 +7,11 @@ superseded doc. It is a **router, not a record**: keep it short.
 
 **Last updated:** 2026-11-30.
 
-> **30 NOV 2026: #100 CAPTCHA BUILT** on branch `feature/turnstile-captcha`
-> (not merged, not deployed; suite 998 green). Next: Charlie walks it
-> locally (test keys, always pass), then creates the Cloudflare widget;
-> keys into BOTH boxes' .env + `config:cache` BEFORE merge/deploy (fails
-> closed without them). Then prod registration can reopen. See snag #100.
+> **30 NOV 2026: #100 CAPTCHA LIVE ON BOTH BOXES (`184e25b`).** Keys in
+> both .env files; proven end to end on prod (register + verify).
+> **PROD REGISTRATION REOPENED 30 Nov** (open to all). #42 registered
+> address still outstanding for formal go-live. The 29 Nov "closed" notes
+> below are superseded. Ledger has it.
 
 > **STATE AT 29 NOV 2026 (read first; supersedes older "next" lines below):**
 > - **Both boxes at `46d41a3`** (content pages from `content/*.md`; How It
