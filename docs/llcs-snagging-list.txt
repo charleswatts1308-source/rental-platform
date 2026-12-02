@@ -101,10 +101,9 @@ Behind the scenes:
 #13   dev:age-clock shows the wrong thresholds for tenant-side cases
                                                            [ready]
 
-Merged to main 2 Dec 2026 (feature/repair-service-flow), deploying to
-gafol first: #97 member Dashboard dropped, Outcomes in the nav; #98
-letters omit the repair type; #99 admin "view as tenant" in Case
-Oversight. Close each here once it is on prod.
+CLOSED 2 Dec 2026 — on both boxes at 1b6da52: #97 member Dashboard
+dropped, Outcomes in the nav; #98 letters omit the repair type; #99
+admin "view as tenant" in Case Oversight.
 --------------------------------------------------------------------
 
 
