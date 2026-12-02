@@ -15,6 +15,16 @@ superseded doc. It is a **router, not a record**: keep it short.
 > The "Branch feature/repair-service-flow ... NOT merged" line below is
 > superseded. **New snag #103** (content hard against the left edge on a
 > laptop) — waiting on Charlie for site/browser/width/zoom.
+> **NEXT:** nothing in flight. Local copy on `main`, clean, = origin.
+> Start from #103 when Charlie brings the details, else the OPEN SNAGS
+> INDEX. Deploys: Charlie clicks Toolkit Deploy + the three Artisan
+> commands (SSH still down from this PC); Claude verifies public pages
+> by curl and writes the ledger. Branch feature/repair-service-flow is
+> fully merged — safe to delete on ask.
+> **Lesson 2 Dec:** Charlie's uncommitted `content/*.md` edits were left
+> out of a deploy he wanted them in. Before any merge/deploy, if the
+> working copy has edits not made this session, ASK whether to include
+> them — don't silently exclude or include.
 
 > **30 NOV 2026: #100 CAPTCHA LIVE ON BOTH BOXES (`184e25b`).** Keys in
 > both .env files; proven end to end on prod (register + verify).
