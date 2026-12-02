@@ -4,6 +4,19 @@ Human-readable mirror of what is deployed where. The DB `migrations`
 table is the source of truth; this file is reconciled against
 `php artisan migrate:status` at each deploy (CLAUDE.md "Deployment ledger").
 
+**Reconcile status (2 Dec 2026):** **BOXES DIFFER.** gafol at `1b6da52`;
+prod still at `184e25b`. `1b6da52` = merge of feature/repair-service-flow:
+Repair Service flow diagram (+2 Dec wording, Service Process heading),
+#97 member Dashboard dropped (nav Repair Service | Outcomes | Cases,
+/members -> /cases 302), Outcomes section 5 removed + short footnote, #98
+repair type in letters, #99 admin view-as-tenant. **No migrations in the
+release** (no database/ changes) — gafol migration count unchanged.
+- gafol: Charlie via Toolkit Deploy, then Artisan `config:cache`,
+  `route:clear`, `view:clear`, all clean. Verified by Claude: public
+  /repair-service on gafol serves the new wording (curl, 3 of 3 phrases).
+  Signed-in walk (nav, /members redirect, Outcomes) pending from Charlie.
+- prod: NOT deployed. Awaiting Charlie's go after the gafol walk.
+
 **PROD REGISTRATION OPEN — TEMPORARY (28 Nov 2026, evening):** Charlie set
 `REGISTRATION_OPEN_TO_ALL=true` in prod `.env` + `config:cache`;
 `config:show app.registration_open_to_all` = true. For a few hours only (a
