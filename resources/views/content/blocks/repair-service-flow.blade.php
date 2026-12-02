@@ -34,10 +34,6 @@
     .rs-yes, .rs-part, .rs-no { color: #212529; }
     .rs-box ul { margin: .25rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
     .rs-box p + p { margin-top: .25rem; }
-    .rs-record {
-        margin-top: 1rem; padding: .75rem 1rem; text-align: center;
-        border-radius: .5rem; background: #047857; color: #fff; font-weight: 600;
-    }
     @media (min-width: 768px) {
         .rs-row { flex-direction: row; align-items: stretch; }
         .rs-row > .rs-arrow::before { content: "\2192"; }  /* right arrow */
@@ -49,7 +45,7 @@
     <div class="rs-row">
         <div class="rs-box">
             <strong><span class="rs-num">1</span>You tell us</strong>
-            <p>What needs fixing, and your landlord's contact details.</p>
+            <p>Your property details, what needs fixing, and your landlord's contact details.</p>
         </div>
         <div class="rs-arrow" aria-hidden="true"></div>
         <div class="rs-box">
@@ -59,7 +55,7 @@
         <div class="rs-arrow" aria-hidden="true"></div>
         <div class="rs-box">
             <strong><span class="rs-num">3</span>We email your landlord</strong>
-            <p>From our mailbox, dated and kept on record.</p>
+            <p>From our mailbox, dated and kept on record. Your own email address is never shown.</p>
         </div>
     </div>
 
@@ -80,18 +76,18 @@
         <div class="rs-branch rs-branch-part">
             <div class="rs-box rs-part">
                 <strong>&#8635; Replies, but no fix</strong>
-                <p>For example, they:</p>
+                <p>For example, they might:</p>
                 <ul>
-                    <li>say it isn't their job</li>
-                    <li>promise, then nothing happens</li>
-                    <li>offer a patch-up, not a repair</li>
+                    <li>repair it badly so it's not fixed</li>
+                    <li>say it does not meet criteria for mandatory repair</li>
+                    <li>agree to act, then go quiet</li>
                     <li>go quiet after the first reply</li>
                 </ul>
             </div>
             <div class="rs-arrow" aria-hidden="true"></div>
             <div class="rs-box rs-part">
                 <strong>It's all on record</strong>
-                <p>If they go quiet, the next notice is ready, and you decide when to send it.</p>
+                <p>If they go quiet, the next reminder notice goes out automatically.</p>
             </div>
         </div>
         <div class="rs-branch rs-branch-no">
@@ -107,6 +103,4 @@
             </div>
         </div>
     </div>
-
-    <div class="rs-record">Whatever happens, you keep a dated record of everything.</div>
 </figure>

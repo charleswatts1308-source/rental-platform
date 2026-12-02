@@ -49,9 +49,9 @@ it('shows the flow diagram, both branches and the record line', function () {
             'You tell us', 'We draft the notice', 'We email your landlord',
             'What does your landlord do?',
             'Replies and fixes', 'Repair fixed',
-            'Replies, but no fix', 'go quiet after the first reply', 'the next notice is ready',
+            'Replies, but no fix', 'go quiet after the first reply', 'the next reminder notice goes out automatically',
             "Doesn't reply", 'No reply in 14 days', 'We lay out next steps',
-            'Whatever happens, you keep a dated record of everything.',
+            'Service Process',
         ], false);
 });
 

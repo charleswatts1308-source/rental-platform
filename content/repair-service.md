@@ -4,9 +4,9 @@ title: Repair Service
 
 [[repair-service-flow]]
 
-We use our own mailboxes. All emails to your landlord on your behalf, come from us.
+### Service Process
 
-You tell us what needs fixing, plus your landlord and agent contact details.
+We use our own mailboxes. All emails to your landlord on your behalf, come from us.
 
 We compose a formal repair notice, properly worded, and ask you to review, confirm and send.
 
@@ -23,6 +23,8 @@ Your landlord has new obligations, can’t evict in response, and legally must a
 The absence of a reply is noted and recorded, and we lay out next steps.
 
 Hopefully you get the repair fixed, and you retain a dated document trail. 
+
+If not we will lay out next steps.
 
 [[repair-service-button]]
 
