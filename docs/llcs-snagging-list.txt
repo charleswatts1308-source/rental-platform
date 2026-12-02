@@ -70,6 +70,8 @@ Visible to members/landlords:
       welcome too small)                                   [ready]
 #29   Login page shows a yellow "Members Only" warning on redirects
                                                            [ready]
+#103  On a laptop, content sits hard against the left edge, not
+      centred (not yet reproduced)                         [waiting on Charlie]
 #60   No confirmation email when a case is raised (#96 would cover
       it)                                                  [parked]
 #87   Follow-up replies to Contact Us go from Charlie's private
@@ -5293,6 +5295,23 @@ Fix:         TURNSTILE_ENABLED (default true, so a missing line keeps the
              honeypot + throttle stay on. Keys still required when true.
              Tests: off -> registers with no token and no Cloudflare call;
              on -> unchanged. Worth doing alongside #101.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
+
+#103
+Page:        Content pages (Home, About, For Landlords, Repair Service,
+             Outcomes, Privacy, Cookies) - possibly site-wide
+Severity:    cosmetic
+Date:        2 Dec 2026 - Charlie, viewing on a laptop.
+Saw:         All content sits hard against the left edge of the window
+             instead of centred with a margin either side.
+Expected:    Content centred, with the same side margins as on desktop.
+Fix:         Not yet diagnosed. Pages already sit inside Bootstrap's
+             centred .container and nothing in content/page.blade.php or
+             the layout CSS widens it - so reproduce first: which site
+             (prod/gafol/local), browser, window width and zoom, and
+             whether non-content pages (Cases, Login) do it too.
 
 NOT STARTED. No code written.
 --------------------------------------------------------------------
