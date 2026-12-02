@@ -7,15 +7,14 @@ superseded doc. It is a **router, not a record**: keep it short.
 
 **Last updated:** 2026-12-02.
 
-> **2 DEC 2026: BOTH BOXES AT `1b6da52`.** feature/repair-service-flow
+> **2 DEC 2026: BOTH BOXES AT `ef773c4`** (Home + About rewrites on top
+> of `1b6da52`). feature/repair-service-flow
 > merged + deployed (diagram with new wording, Service Process heading;
 > #97 Dashboard dropped, nav Repair Service | Outcomes | Cases, /members
 > -> /cases 302; Outcomes section 5 removed; #98, #99). Ledger has it.
 > The "Branch feature/repair-service-flow ... NOT merged" line below is
 > superseded. **New snag #103** (content hard against the left edge on a
 > laptop) — waiting on Charlie for site/browser/width/zoom.
-> Charlie has UNCOMMITTED edits in content/home.md and content/about.md —
-> his; leave them alone unless asked.
 
 > **30 NOV 2026: #100 CAPTCHA LIVE ON BOTH BOXES (`184e25b`).** Keys in
 > both .env files; proven end to end on prod (register + verify).

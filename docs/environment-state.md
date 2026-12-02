@@ -4,6 +4,11 @@ Human-readable mirror of what is deployed where. The DB `migrations`
 table is the source of truth; this file is reconciled against
 `php artisan migrate:status` at each deploy (CLAUDE.md "Deployment ledger").
 
+**Reconcile status (2 Dec 2026, later):** **BOTH BOXES AT `ef773c4`**
+(Charlie's Home and About rewrites; text only, no migrations). Charlie
+deployed both via Toolkit + the three Artisan commands and checked Home;
+Claude verified About on both (curl, new closing line present).
+Earlier the same day, superseded:
 **Reconcile status (2 Dec 2026):** **BOTH BOXES AT `1b6da52`.** `1b6da52` = merge of feature/repair-service-flow:
 Repair Service flow diagram (+2 Dec wording, Service Process heading),
 #97 member Dashboard dropped (nav Repair Service | Outcomes | Cases,
