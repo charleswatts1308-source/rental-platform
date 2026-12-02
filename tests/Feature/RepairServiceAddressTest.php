@@ -40,6 +40,21 @@ it('shows guests Sign Up, and signed-in users Start a Repair Case', function () 
         ->assertDontSee('class="btn btn-primary btn-lg mb-4">Sign Up</a>', false);
 });
 
+it('shows the flow diagram, both branches and the record line', function () {
+    $this->get('/repair-service')
+        ->assertOk()
+        ->assertDontSee('[[repair-service-flow]]')
+        ->assertSee('aria-label="How a repair case runs"', false)
+        ->assertSeeInOrder([
+            'You tell us', 'We draft the notice', 'We email your landlord',
+            'What does your landlord do?',
+            'Replies and fixes', 'Repair fixed',
+            'Replies, but no fix', 'go quiet after the first reply', 'the next reminder notice goes out automatically',
+            "Doesn't reply", 'No reply in 14 days', 'We lay out next steps',
+            'Service Process',
+        ], false);
+});
+
 it('links the header nav to the new address', function () {
     $this->get('/repair-service')
         ->assertSee('href="' . url('/repair-service') . '">Repair Service</a>', false)

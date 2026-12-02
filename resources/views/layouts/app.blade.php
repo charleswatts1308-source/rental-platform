@@ -281,10 +281,14 @@
                              2026). The routes need auth, so the tab shows @auth.
                              27 Nov: the Members dropdown became one "Dashboard"
                              link to the member dashboard (/members), which lists
-                             Outcomes under Documents. --}}
+                             Outcomes under Documents.
+                             2 Dec (#97): Dashboard dropped — it mixed function
+                             (raise a case, which lives in Cases) with content.
+                             Each reading page now gets its own link; move them
+                             under a "Guides" dropdown only if the bar fills. --}}
                         @auth
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="{{ route('members.index') }}">Dashboard</a>
+                            <a class="nav-link text-dark" href="{{ route('members.outcomes') }}">Outcomes</a>
                         </li>
                         @endauth
 

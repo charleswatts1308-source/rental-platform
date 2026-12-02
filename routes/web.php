@@ -153,9 +153,10 @@ Route::middleware('signed')->group(function () {
 // verified: a just-registered user who has not clicked the verify link can
 // still read them, so the nav tab (shown @auth) never leads to a bounce.
 Route::middleware('auth')->prefix('members')->name('members.')->group(function () {
-    // Member dashboard (27 Nov 2026). At /members, not /dashboard — that
-    // address is a cached 301 to /cases (see above).
-    Route::get('/', fn () => view('members.index'))->name('index');
+    // Member dashboard (27 Nov 2026) dropped 2 Dec (#97). /members may be
+    // bookmarked, so it goes to Cases — a 302, NOT a 301, so browsers don't
+    // cache it and the address stays free to reuse.
+    Route::redirect('/', '/cases')->name('index');
     // Outcomes (was "The Long Game" at /members/the-long-game until 28 Nov 2026).
     Route::get('/outcomes', fn () => ContentPage::view('members/outcomes'))->name('outcomes');
 });

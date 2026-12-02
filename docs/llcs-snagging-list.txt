@@ -43,8 +43,6 @@ opens or closes; the entries below remain the record)
 Waiting on Charlie:
 #42   For Landlords and Privacy pages name no trader and give no
       address for service — needs the registered address   [waiting on Charlie]
-#97   Members Dashboard "a fail" — what failed not yet described
-                                                           [waiting on Charlie]
 #63   Letters are signed with the account name exactly as typed at
       sign-up (e.g. "charles watts1308")                   [waiting on Charlie]
 #62   Final-notice letter lacks the "questions about the service go
@@ -103,9 +101,10 @@ Behind the scenes:
 #13   dev:age-clock shows the wrong thresholds for tenant-side cases
                                                            [ready]
 
-Built on branch, not merged (feature/repair-service-flow; no entries
-here yet): #98 letters omit the repair type; #99 admin "view as
-tenant" in Case Oversight.
+Merged to main 2 Dec 2026 (feature/repair-service-flow), deploying to
+gafol first: #97 member Dashboard dropped, Outcomes in the nav; #98
+letters omit the repair type; #99 admin "view as tenant" in Case
+Oversight. Close each here once it is on prod.
 --------------------------------------------------------------------
 
 
@@ -5222,7 +5221,65 @@ Expected:    TBC — Charlie to say what failed (purpose, layout, wording,
              or what a member expects to find there).
 Fix:         TBC once the failure is described.
 
-NOT STARTED. Waiting on Charlie for detail.
+2 Dec 2026 — DESCRIBED AND DECIDED. Page confirmed: Dashboard at
+/members. Charlie: "I intended to show a member the important options,
+but I wrongly combined function with content." The page mixed a Raise
+a repair case card (function) with a Documents list (content).
+Decision (option 1 of 3 offered): drop the Dashboard. Menu becomes
+Repair Service | Outcomes | Cases. Raising a case stays in Cases;
+each reading page gets its own menu link; a "Guides" dropdown only if
+the menu gets too full. Chosen as easiest for members: one click,
+no listing page in between.
+
+READY. Doing on feature/repair-service-flow.
+--------------------------------------------------------------------
+
+#98
+Page:        Landlord letters — repair notice and every stage letter
+Severity:    major (letter can be unclear to the landlord)
+Date:        29 Nov 2026 — Charlie.
+Saw:         The letter carries the tenant's own description
+             ({{issue_description}}) but not the repair/problem type the
+             tenant picked. The case stores it (repair_cases.category_key ->
+             RepairCategory), but LetterTemplateRenderer has no placeholder
+             for it. If the tenant's words don't name the problem ("it's
+             started again", "still dripping"), the landlord has no context.
+Expected:    Every landlord letter states the repair type plainly, ahead of
+             the tenant's own words, e.g. "Repair type: Heating / boiler".
+             Probably in the subject line too.
+Fix:         New placeholder {{repair_category}} (category label) in
+             LetterTemplateRenderer + PlaceholderValidator allow-list; add
+             it to the landlord templates (seeder for fresh builds + a data
+             migration that edits stored letter_templates rows only where
+             the original wording is still present — template-editor edits
+             untouched). Letters already sent are frozen (body_raw) and are
+             NOT changed. Decide subject line wording with Charlie.
+             Tests: rendered first notice + each stage letter contain the
+             category label; frozen body of an earlier letter unchanged.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
+
+#99
+Page:        Admin -> Case Oversight
+Severity:    minor (admin support / checking tool)
+Date:        29 Nov 2026 — Charlie.
+Saw:         Case Oversight shows cases in its own admin layout. There is
+             no way for the admin to see a case exactly as the tenant sees
+             it on their case page.
+Expected:    From Case Oversight, a "View as tenant" option that shows the
+             tenant's own case page for that case — same layout, wording
+             and buttons the tenant gets.
+Fix:         Read-only render of the tenant case view for admin (no
+             logging in as the tenant, no impersonation session). All
+             tenant action buttons/forms disabled or hidden, with a clear
+             "Viewing as tenant — read only" banner. Admin route behind
+             auth+verified+admin. Must not write anything (no read
+             receipts, no page-view rows attributed to the tenant).
+             Tests: admin sees the tenant view for any case; non-admin
+             gets 403; no POST forms rendered live; nothing written.
+
+NOT STARTED. No code written.
 --------------------------------------------------------------------
 
 #100

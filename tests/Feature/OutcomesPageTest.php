@@ -45,16 +45,16 @@ it('names Outcomes, not The Long Game, in the not-started follow-up template', f
     }
 });
 
-// 27 Nov 2026: the Members dropdown became one "Dashboard" nav link to
-// /members; Outcomes is reached from the dashboard's Documents list
-// (asserted in MemberDashboardTest). The guest/signed-in split is unchanged.
-it('shows the Dashboard tab only to signed-in users', function () {
-    $link = 'href="' . route('members.index') . '"';
+// 2 Dec 2026 (#97): the Dashboard nav link became a direct Outcomes link.
+// The guest/signed-in split is unchanged.
+it('shows the Outcomes tab only to signed-in users', function () {
+    $link = 'href="' . route('members.outcomes') . '"';
 
     $this->get('/')->assertDontSee($link, false);
 
     $this->actingAs(User::factory()->create())
         ->get('/repair-service')
         ->assertSee($link, false)
-        ->assertSee('>Dashboard</a>', false);
+        ->assertSee('>Outcomes</a>', false)
+        ->assertDontSee('>Dashboard</a>', false);
 });
