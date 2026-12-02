@@ -5118,7 +5118,17 @@ Expected:    TBC — Charlie to say what failed (purpose, layout, wording,
              or what a member expects to find there).
 Fix:         TBC once the failure is described.
 
-NOT STARTED. Waiting on Charlie for detail.
+2 Dec 2026 — DESCRIBED AND DECIDED. Page confirmed: Dashboard at
+/members. Charlie: "I intended to show a member the important options,
+but I wrongly combined function with content." The page mixed a Raise
+a repair case card (function) with a Documents list (content).
+Decision (option 1 of 3 offered): drop the Dashboard. Menu becomes
+Repair Service | Outcomes | Cases. Raising a case stays in Cases;
+each reading page gets its own menu link; a "Guides" dropdown only if
+the menu gets too full. Chosen as easiest for members: one click,
+no listing page in between.
+
+READY. Doing on feature/repair-service-flow.
 --------------------------------------------------------------------
 
 #98

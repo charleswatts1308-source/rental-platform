@@ -46,20 +46,9 @@ Many landlords own just one property. They may have money and be willing to spen
 ## 4. Multiple Property Landlord
 Here the issues will be mainly focussed on the business aspects. 
 
----
-
-## 5. Stronger together
-
-One tenant with a record is a problem for one landlord. Many tenants with records change what
-landlords expect: that repairs will be asked for, properly and in writing, and that the minimum is
-the minimum.
-
-How many is enough? Nobody knows. But every case adds to it, and it starts with yours.
-
 <hr class="plain">
 
 {.text-muted .small .mb-0}
-This page is general information, not legal advice. Before
-holding back any money from your rent, get advice — for example from
+This page is general information, not legal advice. For advice, try
 [Shelter](https://england.shelter.org.uk/) or
 [Citizens Advice](https://www.citizensadvice.org.uk/).
