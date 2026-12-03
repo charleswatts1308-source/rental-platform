@@ -5334,7 +5334,7 @@ Fix:         Move /contact out of the auth+verified group. Guests type
              line for guest contact messages. Helps #42 (a way for anyone
              to contact the controller). Reuse App\Services\Turnstile.
 
-NOT STARTED. No code written.
+BUILT 3 Dec 2026 on feature/contact-open-captcha-switch. /contact public, POST throttle 5/min for all. Visitors: name + email + honeypot + Turnstile; members unchanged, no captcha. Migration 2026_12_03_100000: contact_messages.user_id nullable + guest_name, guest_email (proved up/down/up on local MariaDB). ContactMessage::senderName()/senderEmail()/isFromVisitor() used by admin pages + both mails; admin pages and alert mark visitors "not confirmed". Admin reply goes to the typed address only when the admin writes one. Login page Contact Us notice removed. Privacy: 2 lines (what we collect; Cloudflare covers the contact form). NOT yet merged or deployed - needs migrate --force on each box.
 --------------------------------------------------------------------
 
 #102
@@ -5352,7 +5352,7 @@ Fix:         TURNSTILE_ENABLED (default true, so a missing line keeps the
              Tests: off -> registers with no token and no Cloudflare call;
              on -> unchanged. Worth doing alongside #101.
 
-NOT STARTED. No code written.
+BUILT 3 Dec 2026 on feature/contact-open-captcha-switch (with #101). TURNSTILE_ENABLED in config/services.php, default true; off hides widget + script and skips the Cloudflare call on sign-up and Contact Us; honeypot + throttle stay. Shared partials/captcha(-script). Tests in RegistrationCaptchaTest + VisitorContactTest. NOT yet merged or deployed.
 --------------------------------------------------------------------
 
 #103

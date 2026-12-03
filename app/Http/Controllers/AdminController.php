@@ -89,9 +89,9 @@ class AdminController extends Controller
             'replied_at' => now(),
         ]);
 
-        Mail::to($contactMessage->user->email)->send(new ContactReply($contactMessage));
+        Mail::to($contactMessage->senderEmail())->send(new ContactReply($contactMessage));
 
         return redirect()->route('admin.contact-messages.show', $contactMessage->id)
-            ->with('success', 'Reply sent to ' . $contactMessage->user->email);
+            ->with('success', 'Reply sent to ' . $contactMessage->senderEmail());
     }
 }

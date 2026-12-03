@@ -3,7 +3,7 @@
 @section('title', 'Admin - View Message')
 
 @section('content')
-<h1 class="mb-4">Message from {{ $contactMessage->user->name }}</h1>
+<h1 class="mb-4">Message from {{ $contactMessage->senderName() }}</h1>
 
 @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
@@ -11,7 +11,11 @@
 
 <div class="card mb-4">
     <div class="card-body">
-        <p><strong>From:</strong> {{ $contactMessage->user->name }} ({{ $contactMessage->user->email }})</p>
+        <p><strong>From:</strong> {{ $contactMessage->senderName() }} ({{ $contactMessage->senderEmail() }})</p>
+        @if($contactMessage->isFromVisitor())
+            {{-- #101: typed on the public form, never confirmed. --}}
+            <p class="text-muted small">Visitor without an account. The name and email address were typed on the form and have not been confirmed.</p>
+        @endif
         <p><strong>Date:</strong> {{ $contactMessage->created_at->format('d M Y H:i') }}</p>
         <p><strong>Subject:</strong> {{ $contactMessage->subject }}</p>
         <hr>

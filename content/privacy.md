@@ -34,7 +34,8 @@ registered with the Information Commissioner's Office under reference **Z229825X
 
 **Everyone:**
 
-- Messages you send us through the contact form or by email
+- Messages you send us through the contact form or by email, and, if you are not signed in, the
+  name and email address you give with them
 - Technical information when you visit the site: your IP address, browser type and the pages you view
 
 ## 4. How we use it, and our legal basis
@@ -57,9 +58,9 @@ We do not sell personal information, and we do not use it for advertising.
   sends; the tenant receives the replies the landlord or agent sends.
 - **Mailgun**, which delivers and receives our email, using its European data centre.
 - **Our web hosting provider**, which stores the website and its data in the UK.
-- **Cloudflare Turnstile**, which checks that the sign-up form is being used by a person and not
-  an automated program. It sees your IP address and details of your browser when you load the
-  sign-up page. Cloudflare may process this outside the UK.
+- **Cloudflare Turnstile**, which checks that the sign-up form, and the contact form when you are
+  not signed in, is being used by a person and not an automated program. It sees your IP address
+  and details of your browser when you load either page. Cloudflare may process this outside the UK.
 - **Google Fonts and jsDelivr**, which supply the site's fonts and styling. When a page loads,
   your browser fetches these from their servers, which see your IP address. Google may process this outside
   the UK.

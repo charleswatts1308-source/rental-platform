@@ -7,7 +7,7 @@
 </div>
 
 <div style="font-size: 13px; color: #444; margin-bottom: 12px;">
-    <div><strong>From:</strong> {{ $contactMessage->user->name }} &lt;{{ $contactMessage->user->email }}&gt;</div>
+    <div><strong>From:</strong> {{ $contactMessage->senderName() }} &lt;{{ $contactMessage->senderEmail() }}&gt;@if($contactMessage->isFromVisitor()) (visitor, no account — address not confirmed)@endif</div>
     <div><strong>Received:</strong> {{ $contactMessage->created_at?->format('d M Y H:i') }}</div>
 </div>
 
