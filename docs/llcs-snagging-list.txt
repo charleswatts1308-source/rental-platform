@@ -72,8 +72,6 @@ Visible to members/landlords:
       answer leaves the platform for the private mailbox   [ready]
 #60  No confirmation email when a case is raised (#96 would cover
       it)                                                  [parked]
-#87   Follow-up replies to Contact Us go from Charlie's private
-      mailbox and are not recorded                         [parked]
 
 Email/domain:
 #33   Apex SPF still lets Mailgun send as renters.rent — check Plesk
@@ -101,7 +99,8 @@ Behind the scenes:
                                                            [ready]
 
 CLOSED 3 Dec 2026 — on both boxes at 9ddde55: #101 Contact Us open to
-visitors (captcha for visitors only); #102 TURNSTILE_ENABLED off switch.
+visitors (captcha for visitors only); #102 TURNSTILE_ENABLED off switch;
+#87 merged into #104 (not fixed — tracked there).
 CLOSED 2 Dec 2026 — on both boxes at 1b6da52: #97 member Dashboard
 dropped, Outcomes in the nav; #98 letters omit the repair type; #99
 admin "view as tenant" in Case Oversight.
@@ -4885,6 +4884,9 @@ Fix:         Recommend (b). TEST PLAN — on live, per CLAUDE.md mail rules (the
 
 NOT STARTED. Nothing configured. Decision on (a) vs (b) is Charlie's.
 RECONCILED 30 Nov 2026: OPEN (parked) — first reply now goes from info@ via the admin screen (709b541, deployed at 46d41a3). Accepted by Charlie 28 Nov as "weak but live with it": follow-ups still land only in the private mailbox, are answered from there, and are not recorded. Eventual fix is the platform inbox phase; stopgap Gmail not set up.
+CLOSED 3 Dec 2026 — MERGED INTO #104 (Charlie). Same problem seen from the
+other side; #104 (Contact Us thread in admin, reusing the case
+reply-address pattern) fixes it. Track it there.
 --------------------------------------------------------------------
 
 
