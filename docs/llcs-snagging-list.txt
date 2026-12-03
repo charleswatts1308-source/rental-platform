@@ -70,7 +70,9 @@ Visible to members/landlords:
                                                            [ready]
 #103  On a laptop, content sits hard against the left edge, not
       centred (not yet reproduced)                         [waiting on Charlie]
-#60   No confirmation email when a case is raised (#96 would cover
+#104  Contact Us has no thread: one reply only, and the sender's
+      answer leaves the platform for the private mailbox   [ready]
+#60  No confirmation email when a case is raised (#96 would cover
       it)                                                  [parked]
 #87   Follow-up replies to Contact Us go from Charlie's private
       mailbox and are not recorded                         [parked]
@@ -5334,7 +5336,7 @@ Fix:         Move /contact out of the auth+verified group. Guests type
              line for guest contact messages. Helps #42 (a way for anyone
              to contact the controller). Reuse App\Services\Turnstile.
 
-NOT STARTED. No code written.
+BUILT 3 Dec 2026 on feature/contact-open-captcha-switch. /contact public, POST throttle 5/min for all. Visitors: name + email + honeypot + Turnstile; members unchanged, no captcha. Migration 2026_12_03_100000: contact_messages.user_id nullable + guest_name, guest_email (proved up/down/up on local MariaDB). ContactMessage::senderName()/senderEmail()/isFromVisitor() used by admin pages + both mails; admin pages and alert mark visitors "not confirmed". Admin reply goes to the typed address only when the admin writes one. Login page Contact Us notice removed. Privacy: 2 lines (what we collect; Cloudflare covers the contact form). NOT yet merged or deployed - needs migrate --force on each box.
 --------------------------------------------------------------------
 
 #102
@@ -5352,7 +5354,7 @@ Fix:         TURNSTILE_ENABLED (default true, so a missing line keeps the
              Tests: off -> registers with no token and no Cloudflare call;
              on -> unchanged. Worth doing alongside #101.
 
-NOT STARTED. No code written.
+BUILT 3 Dec 2026 on feature/contact-open-captcha-switch (with #101). TURNSTILE_ENABLED in config/services.php, default true; off hides widget + script and skips the Cloudflare call on sign-up and Contact Us; honeypot + throttle stay. Shared partials/captcha(-script). Tests in RegistrationCaptchaTest + VisitorContactTest. NOT yet merged or deployed.
 --------------------------------------------------------------------
 
 #103
@@ -5368,6 +5370,45 @@ Fix:         Not yet diagnosed. Pages already sit inside Bootstrap's
              the layout CSS widens it - so reproduce first: which site
              (prod/gafol/local), browser, window width and zoom, and
              whether non-content pages (Cases, Login) do it too.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
+
+#104
+Page:        Admin > Contact Messages, and Contact Us replies
+Severity:    minor (enhancement)
+Date:        3 Dec 2026 - Charlie, while reviewing #101.
+Saw:         A Contact Us exchange is one message + one admin reply. The
+             admin page refuses a second reply ("already replied"). If the
+             sender answers our reply, it lands at info@ and is forwarded
+             to Charlie's private mailbox as a NEW enquiry, unlinked from
+             the original - so the conversation leaves the platform and
+             the only way to answer is from the private mailbox, which is
+             what #87/#88 set out to avoid.
+Expected:    Each contact message is a thread in admin: the sender's
+             replies attach to it automatically, Charlie can reply any
+             number of times, every reply goes from the service address
+             and is recorded. The private mailbox gets alerts only (with
+             the message text, so importance can be judged - Charlie
+             3 Dec: the alert MUST keep the message).
+Fix:         REUSE THE CASE REPLY-ADDRESS PATTERN (cases already get a
+             per-case token address on the inbound domain; landlord
+             replies are recognised by InboundRecipient and attached by
+             HandleInboundReply). Same for contact messages:
+             1. Each contact message gets its own reply token/address;
+                admin replies go FROM it (still the service domain).
+             2. MailgunInboundController gets one more branch: a contact
+                token -> attach to the message, send the usual alert
+                (with the text), do NOT forward as a new enquiry.
+             3. Thread table (contact_message_replies: direction in/out,
+                body, sent_at); admin show page becomes a thread with a
+                reply box always open; drop the "already replied" guard.
+             Token shape MUST NOT collide with the 20-char case token
+             (e.g. a "c-" prefix) - InboundRecipient and
+             HandleInboundReply::extractToken must agree. Regression test:
+             a real landlord case reply still binds to its case.
+             Estimate (3 Dec): half a day to a day. Visitor messages
+             (#101) included. Closes #87.
 
 NOT STARTED. No code written.
 --------------------------------------------------------------------

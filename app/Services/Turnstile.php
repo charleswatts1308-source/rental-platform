@@ -17,8 +17,21 @@ use Throwable;
  */
 class Turnstile
 {
+    /** #102 — the off switch (services.turnstile.enabled, default on). */
+    public function enabled(): bool
+    {
+        return (bool) config('services.turnstile.enabled', true);
+    }
+
     public function passes(?string $token, ?string $ip = null): bool
     {
+        // Switched off deliberately in .env: no Cloudflare call at all. This
+        // is the ONLY way through without a token — fail-closed still holds
+        // for every accident (missing key, outage, bad response).
+        if (! $this->enabled()) {
+            return true;
+        }
+
         if ($token === null || trim($token) === '') {
             return false;
         }

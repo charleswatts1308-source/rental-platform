@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <body>
-<p>Dear {{ $contactMessage->user->name }},</p>
+<p>Dear {{ $contactMessage->senderName() }},</p>
 
 <p>Thank you for your message regarding: <strong>{{ $contactMessage->subject }}</strong></p>
 

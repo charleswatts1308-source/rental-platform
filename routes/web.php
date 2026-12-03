@@ -58,10 +58,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Contact us
-    Route::get('/contact', [ContactMessageController::class, 'create'])->name('contact.create');
-    Route::post('/contact', [ContactMessageController::class, 'store'])->name('contact.store');
-
     // Properties (tenant-side registry)
     Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
     Route::get('/properties/create', [PropertyController::class, 'create'])->name('properties.create');
@@ -136,6 +132,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // page, words in content/repair-service.md. Public, so it lives at the top
 // level (#91).
 Route::get('/repair-service', fn () => ContentPage::view('repair-service'))->name('repair-service');
+
+// Contact Us — PUBLIC since 2 Dec 2026 (#101): a landlord holding one of our
+// letters, or a would-be member, must reach us without an account. Visitors
+// get the honeypot + Turnstile (controller); members skip the captcha (they
+// passed it at sign-up). Throttle covers everyone: 5 sends a minute.
+Route::get('/contact', [ContactMessageController::class, 'create'])->name('contact.create');
+Route::post('/contact', [ContactMessageController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 
 // Both earlier addresses may be in sent emails and bookmarks; keep them
 // working with permanent redirects (#91, and the 28 Nov 2026 rename).

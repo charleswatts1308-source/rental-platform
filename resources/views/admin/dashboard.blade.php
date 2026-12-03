@@ -94,7 +94,7 @@
     <ul class="mb-4">
         @foreach($attention['unanswered'] as $msg)
             <li>
-                Contact message from {{ $msg->user?->email ?? 'deleted user' }},
+                Contact message from {{ $msg->senderEmail() ?: 'deleted user' }}{{ $msg->isFromVisitor() ? ' (visitor)' : '' }},
                 {{ $msg->created_at?->format('d M Y') }}:
                 <a href="{{ route('admin.contact-messages.show', $msg) }}">{{ $msg->subject }}</a> — unanswered
             </li>

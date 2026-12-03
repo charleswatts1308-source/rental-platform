@@ -145,3 +145,43 @@ test('the sixth sign-up attempt in a minute is throttled', function () {
     $this->post('/register', captchaSignup())->assertStatus(429);
     assertNobodyRegistered();
 });
+
+// #102 — TURNSTILE_ENABLED off switch (2 Dec 2026). Default on; off hides
+// the widget and skips Cloudflare entirely; honeypot and throttle stay.
+
+test('the switch defaults to on when the setting is absent', function () {
+    config(['services.turnstile' => array_diff_key(config('services.turnstile'), ['enabled' => true])]);
+
+    expect(app(\App\Services\Turnstile::class)->enabled())->toBeTrue();
+});
+
+test('with the switch off, the form has no widget and no Cloudflare script', function () {
+    config(['services.turnstile.enabled' => false]);
+
+    $this->get('/register')
+        ->assertOk()
+        ->assertDontSee('cf-turnstile', false)
+        ->assertDontSee('challenges.cloudflare.com', false)
+        ->assertSee('name="website"', false);
+});
+
+test('with the switch off, sign-up needs no token and makes no Cloudflare call', function () {
+    config(['services.turnstile.enabled' => false]);
+    Http::fake();
+
+    $this->post('/register', captchaSignup(['cf-turnstile-response' => '']))
+        ->assertSessionHasNoErrors();
+
+    Http::assertNothingSent();
+    expect(User::where('email', 'real.person@example.com')->exists())->toBeTrue();
+});
+
+test('with the switch off, a filled honeypot is still refused', function () {
+    config(['services.turnstile.enabled' => false]);
+    Http::fake();
+
+    $this->post('/register', captchaSignup(['website' => 'x']))
+        ->assertSessionHasErrors('captcha');
+
+    assertNobodyRegistered();
+});

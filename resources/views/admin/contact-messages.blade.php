@@ -29,7 +29,12 @@
                 <tr>
                     <td>{{ $msg->id }}</td>
                     <td class="text-nowrap">{{ $msg->created_at->format('d M Y') }}</td>
-                    <td>{{ $msg->user->name }}</td>
+                    <td>
+                        {{ $msg->senderName() }}
+                        @if($msg->isFromVisitor())
+                            <span class="badge bg-secondary">Visitor</span>
+                        @endif
+                    </td>
                     <td>{{ $msg->subject }}</td>
                     <td><small>{{ Str::limit($msg->message, 80) }}</small></td>
                     <td>

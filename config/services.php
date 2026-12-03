@@ -87,6 +87,11 @@ return [
     */
 
     'turnstile' => [
+        // #102 off switch. Defaults to ON, so a missing line keeps the
+        // protection. TURNSTILE_ENABLED=false + config:cache hides the
+        // widget and skips the Cloudflare call on sign-up AND Contact Us;
+        // the honeypot and throttle stay on. Keys are still required when on.
+        'enabled' => (bool) env('TURNSTILE_ENABLED', true),
         'site_key' => env('TURNSTILE_SITE_KEY'),
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
         'verify_url' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
