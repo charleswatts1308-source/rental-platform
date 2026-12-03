@@ -5391,13 +5391,24 @@ Expected:    Each contact message is a thread in admin: the sender's
              and is recorded. The private mailbox gets alerts only (with
              the message text, so importance can be judged - Charlie
              3 Dec: the alert MUST keep the message).
-Fix:         Thread table (contact_message_replies: direction in/out,
-             body, sent_at). Outgoing reply carries a per-message
-             reference (plus-address or Message-ID/In-Reply-To); the
-             inbound Mailgun route matches it and attaches the reply
-             instead of forwarding it as a new enquiry, then sends the
-             usual alert. Admin show page becomes a thread with a reply
-             box always available. Visitor messages (#101) included.
+Fix:         REUSE THE CASE REPLY-ADDRESS PATTERN (cases already get a
+             per-case token address on the inbound domain; landlord
+             replies are recognised by InboundRecipient and attached by
+             HandleInboundReply). Same for contact messages:
+             1. Each contact message gets its own reply token/address;
+                admin replies go FROM it (still the service domain).
+             2. MailgunInboundController gets one more branch: a contact
+                token -> attach to the message, send the usual alert
+                (with the text), do NOT forward as a new enquiry.
+             3. Thread table (contact_message_replies: direction in/out,
+                body, sent_at); admin show page becomes a thread with a
+                reply box always open; drop the "already replied" guard.
+             Token shape MUST NOT collide with the 20-char case token
+             (e.g. a "c-" prefix) - InboundRecipient and
+             HandleInboundReply::extractToken must agree. Regression test:
+             a real landlord case reply still binds to its case.
+             Estimate (3 Dec): half a day to a day. Visitor messages
+             (#101) included. Closes #87.
 
 NOT STARTED. No code written.
 --------------------------------------------------------------------
