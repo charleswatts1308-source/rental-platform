@@ -13,7 +13,8 @@ both (gafol 25.70ms DONE, output pasted; prod reported done by Charlie).
 Charlie: Toolkit Deploy, then `migrate --force`, `config:cache`,
 `route:clear`, `view:clear` on each, gafol first. Verified by Claude: /contact
 on both serves the visitor fields + widget to a logged-out visitor (curl).
-Charlie sent a logged-out test message; it showed as Visitor in admin.
+Charlie sent a logged-out test message; it showed as Visitor in admin,
+and the alert arrived in the private mailbox (Charlie confirmed).
 Earlier the same week, superseded:
 **Reconcile status (2 Dec 2026, later):** **BOTH BOXES AT `ef773c4`**
 (Charlie's Home and About rewrites; text only, no migrations). Charlie
