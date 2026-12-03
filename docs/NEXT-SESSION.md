@@ -15,7 +15,14 @@ superseded doc. It is a **router, not a record**: keep it short.
 > private mailbox KEEPS the message text (Charlie: needed to judge
 > importance); his requirement is only that his personal mailbox is never
 > in the conversation. **Next candidate: #104** Contact Us thread in admin
-> (reuse the case reply-address pattern; half a day to a day; closes #87).
+> (reuse the case reply-address pattern; half a day to a day). #87 was
+> closed 3 Dec as merged into #104.
+> **Close-out 3 Dec:** 26 open snags in the OPEN SNAGS INDEX (count them
+> from the index; don't trust a remembered number — I miscounted once
+> today). #103 still waiting on Charlie for site/browser/width/zoom.
+> Nothing in flight; local copy on `main`, clean, = origin. Branches
+> feature/repair-service-flow and feature/contact-open-captcha-switch are
+> fully merged — safe to delete on ask.
 
 > **2 DEC 2026: BOTH BOXES AT `ef773c4`** (Home + About rewrites on top
 > of `1b6da52`). feature/repair-service-flow
