@@ -4,6 +4,17 @@ Human-readable mirror of what is deployed where. The DB `migrations`
 table is the source of truth; this file is reconciled against
 `php artisan migrate:status` at each deploy (CLAUDE.md "Deployment ledger").
 
+**Reconcile status (3 Dec 2026):** **BOTH BOXES AT `9ddde55`** (merge of
+feature/contact-open-captcha-switch: #101 Contact Us public, visitors get
+name/email + honeypot + Turnstile, throttle 5/min; #102 TURNSTILE_ENABLED
+off switch, default on, NOT set in either .env). **ONE MIGRATION:**
+`2026_12_03_100000_add_guest_sender_to_contact_messages_table` ran on
+both (gafol 25.70ms DONE, output pasted; prod reported done by Charlie).
+Charlie: Toolkit Deploy, then `migrate --force`, `config:cache`,
+`route:clear`, `view:clear` on each, gafol first. Verified by Claude: /contact
+on both serves the visitor fields + widget to a logged-out visitor (curl).
+Charlie sent a logged-out test message; it showed as Visitor in admin.
+Earlier the same week, superseded:
 **Reconcile status (2 Dec 2026, later):** **BOTH BOXES AT `ef773c4`**
 (Charlie's Home and About rewrites; text only, no migrations). Charlie
 deployed both via Toolkit + the three Artisan commands and checked Home;

@@ -54,8 +54,6 @@ Waiting on Charlie:
 
 Visible to members/landlords:
 #96   Tenant gets no copy of the letters sent to their landlord  [ready]
-#101  Contact Us needs an account, so landlords and visitors
-      cannot reach us                                      [ready]
 #25   After a bounced letter the tenant has no easy way to re-raise
       the case at the right address (release 2)            [ready]
 #86   Case page lists correspondence oldest first, reply box at the
@@ -88,7 +86,6 @@ Admin/stats:
 #93   Page-view times can be silently rewritten (prod and gafol
       database column trap)                                [ready]
 #94   /offline background fetch counted as a page view     [ready]
-#102  No simple off switch for the sign-up captcha         [ready]
 
 Behind the scenes:
 #18   Three more tables carry the same timestamp-rewrite trap as #93
@@ -103,6 +100,8 @@ Behind the scenes:
 #13   dev:age-clock shows the wrong thresholds for tenant-side cases
                                                            [ready]
 
+CLOSED 3 Dec 2026 — on both boxes at 9ddde55: #101 Contact Us open to
+visitors (captcha for visitors only); #102 TURNSTILE_ENABLED off switch.
 CLOSED 2 Dec 2026 — on both boxes at 1b6da52: #97 member Dashboard
 dropped, Outcomes in the nav; #98 letters omit the repair type; #99
 admin "view as tenant" in Case Oversight.
@@ -5336,7 +5335,7 @@ Fix:         Move /contact out of the auth+verified group. Guests type
              line for guest contact messages. Helps #42 (a way for anyone
              to contact the controller). Reuse App\Services\Turnstile.
 
-BUILT 3 Dec 2026 on feature/contact-open-captcha-switch. /contact public, POST throttle 5/min for all. Visitors: name + email + honeypot + Turnstile; members unchanged, no captcha. Migration 2026_12_03_100000: contact_messages.user_id nullable + guest_name, guest_email (proved up/down/up on local MariaDB). ContactMessage::senderName()/senderEmail()/isFromVisitor() used by admin pages + both mails; admin pages and alert mark visitors "not confirmed". Admin reply goes to the typed address only when the admin writes one. Login page Contact Us notice removed. Privacy: 2 lines (what we collect; Cloudflare covers the contact form). NOT yet merged or deployed - needs migrate --force on each box.
+DONE 3 Dec 2026. Built on feature/contact-open-captcha-switch. /contact public, POST throttle 5/min for all. Visitors: name + email + honeypot + Turnstile; members unchanged, no captcha. Migration 2026_12_03_100000: contact_messages.user_id nullable + guest_name, guest_email (proved up/down/up on local MariaDB). ContactMessage::senderName()/senderEmail()/isFromVisitor() used by admin pages + both mails; admin pages and alert mark visitors "not confirmed". Admin reply goes to the typed address only when the admin writes one. Login page Contact Us notice removed. Privacy: 2 lines (what we collect; Cloudflare covers the contact form). Deployed to both boxes at 9ddde55 (migration run on each).
 --------------------------------------------------------------------
 
 #102
@@ -5354,7 +5353,7 @@ Fix:         TURNSTILE_ENABLED (default true, so a missing line keeps the
              Tests: off -> registers with no token and no Cloudflare call;
              on -> unchanged. Worth doing alongside #101.
 
-BUILT 3 Dec 2026 on feature/contact-open-captcha-switch (with #101). TURNSTILE_ENABLED in config/services.php, default true; off hides widget + script and skips the Cloudflare call on sign-up and Contact Us; honeypot + throttle stay. Shared partials/captcha(-script). Tests in RegistrationCaptchaTest + VisitorContactTest. NOT yet merged or deployed.
+DONE 3 Dec 2026. Built on feature/contact-open-captcha-switch (with #101). TURNSTILE_ENABLED in config/services.php, default true; off hides widget + script and skips the Cloudflare call on sign-up and Contact Us; honeypot + throttle stay. Shared partials/captcha(-script). Tests in RegistrationCaptchaTest + VisitorContactTest. Deployed to both boxes at 9ddde55 (migration run on each).
 --------------------------------------------------------------------
 
 #103

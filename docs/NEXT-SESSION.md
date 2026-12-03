@@ -5,7 +5,17 @@ The `docs/` folder has many files and many are stale — this index says
 which to trust and which to ignore, so you don't re-derive state from a
 superseded doc. It is a **router, not a record**: keep it short.
 
-**Last updated:** 2026-12-02.
+**Last updated:** 2026-12-03.
+
+> **3 DEC 2026: BOTH BOXES AT `9ddde55`.** #101 Contact Us open to
+> visitors (name/email + honeypot + Turnstile for visitors only; members
+> unchanged) and #102 TURNSTILE_ENABLED off switch (default on; not set in
+> either .env). One migration, run on both. Visitor messages are marked
+> "Visitor"/"not confirmed" in admin and in the alert. Alert to the
+> private mailbox KEEPS the message text (Charlie: needed to judge
+> importance); his requirement is only that his personal mailbox is never
+> in the conversation. **Next candidate: #104** Contact Us thread in admin
+> (reuse the case reply-address pattern; half a day to a day; closes #87).
 
 > **2 DEC 2026: BOTH BOXES AT `ef773c4`** (Home + About rewrites on top
 > of `1b6da52`). feature/repair-service-flow
