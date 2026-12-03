@@ -70,7 +70,9 @@ Visible to members/landlords:
                                                            [ready]
 #103  On a laptop, content sits hard against the left edge, not
       centred (not yet reproduced)                         [waiting on Charlie]
-#60   No confirmation email when a case is raised (#96 would cover
+#104  Contact Us has no thread: one reply only, and the sender's
+      answer leaves the platform for the private mailbox   [ready]
+#60  No confirmation email when a case is raised (#96 would cover
       it)                                                  [parked]
 #87   Follow-up replies to Contact Us go from Charlie's private
       mailbox and are not recorded                         [parked]
@@ -5368,6 +5370,34 @@ Fix:         Not yet diagnosed. Pages already sit inside Bootstrap's
              the layout CSS widens it - so reproduce first: which site
              (prod/gafol/local), browser, window width and zoom, and
              whether non-content pages (Cases, Login) do it too.
+
+NOT STARTED. No code written.
+--------------------------------------------------------------------
+
+#104
+Page:        Admin > Contact Messages, and Contact Us replies
+Severity:    minor (enhancement)
+Date:        3 Dec 2026 - Charlie, while reviewing #101.
+Saw:         A Contact Us exchange is one message + one admin reply. The
+             admin page refuses a second reply ("already replied"). If the
+             sender answers our reply, it lands at info@ and is forwarded
+             to Charlie's private mailbox as a NEW enquiry, unlinked from
+             the original - so the conversation leaves the platform and
+             the only way to answer is from the private mailbox, which is
+             what #87/#88 set out to avoid.
+Expected:    Each contact message is a thread in admin: the sender's
+             replies attach to it automatically, Charlie can reply any
+             number of times, every reply goes from the service address
+             and is recorded. The private mailbox gets alerts only (with
+             the message text, so importance can be judged - Charlie
+             3 Dec: the alert MUST keep the message).
+Fix:         Thread table (contact_message_replies: direction in/out,
+             body, sent_at). Outgoing reply carries a per-message
+             reference (plus-address or Message-ID/In-Reply-To); the
+             inbound Mailgun route matches it and attaches the reply
+             instead of forwarding it as a new enquiry, then sends the
+             usual alert. Admin show page becomes a thread with a reply
+             box always available. Visitor messages (#101) included.
 
 NOT STARTED. No code written.
 --------------------------------------------------------------------
